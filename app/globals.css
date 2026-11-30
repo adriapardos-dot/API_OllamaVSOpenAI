@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* next-themes pone la clase "dark" en <html>; hacemos que dark: la siga. */
+@custom-variant dark (&:where(.dark, .dark *));
