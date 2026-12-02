@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
+import { readLines } from "@/lib/ai/stream"
 import {
   ESQUEMA_MODERACION,
   mensajesParaTurno,
@@ -19,10 +20,16 @@ import {
   validarConfig,
 } from "@/lib/debate/perfiles"
 import { ErrorStream, streamReply } from "@/lib/debate/stream-reply"
+import { hablar, type NivelVoz } from "@/lib/debate/voz"
+
+import { AvatarIA, GESTO_PERFIL, type QuienIA } from "./avatar-ia"
+import { GlassCard } from "./ui/glasscn/glass-card"
 
 type Modo = "servidor" | "navegador"
+type Filtro = "todos" | Participante
 
 interface TurnoUI extends TurnoBase {
+  orden: number
   ronda: number
   modelo?: string
   enCurso?: boolean
@@ -30,63 +37,54 @@ interface TurnoUI extends TurnoBase {
 
 interface ErrorUI {
   parte?: string
+  quien?: QuienIA
   mensaje: string
   detalles?: string[]
 }
 
 const ROMANO = ["", "I", "II", "III", "IV"]
+const PAUSA_REPRODUCCION_MS = 4500
 
 const SUGERENCIAS = [
+  "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
   "¿Debería prohibirse el uso del móvil en los institutos?",
-  "¿La inteligencia artificial destruirá más empleos de los que cree?",
   "¿Debería ser gratuito el transporte público?",
-  "¿Es ético comer carne en el siglo XXI?",
+  "¿Es mejor la jornada escolar continua que la partida?",
 ]
 
-// Estilo de cada participante dentro de la paleta.
-const ESTILO: Record<
-  Participante,
-  {
-    inicial: string
-    avatar: string
-    burbuja: string
-    lado: string
-    cabecera: string
-  }
-> = {
-  openai: {
-    inicial: "O",
-    avatar: "bg-crema text-vino",
-    burbuja: "bg-cereza/45 border-granate/40 rounded-tl-sm",
-    lado: "sm:mr-14",
-    cabecera: "",
-  },
-  mistral: {
-    inicial: "M",
-    avatar: "bg-granate text-crema",
-    burbuja: "bg-caoba-2/80 border-vino/60 rounded-tr-sm",
-    lado: "sm:ml-14 sm:flex-row-reverse sm:text-right",
-    cabecera: "sm:flex-row-reverse sm:justify-start",
-  },
+// Tinte del cristal de cada participante.
+const TINTE: Record<Participante, string> = {
+  openai: "dark:bg-abeto/25 dark:border-salvia/30",
+  mistral: "dark:bg-pizarra/40 dark:border-white/15",
 }
 
-const panel =
-  "rounded-3xl border border-cereza/60 bg-caoba-2/50 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm"
-
-const etiqueta = "text-[0.65rem] tracking-[0.3em] text-rosa/80 uppercase"
+const etiqueta = "text-[0.65rem] tracking-[0.3em] text-salvia uppercase"
 
 export function Debate({
   modelos,
 }: {
   modelos: Record<Participante | "ollama", string>
 }) {
+  // --- Configuración ---
   const [pregunta, setPregunta] = useState(SUGERENCIAS[0])
   const [perfiles, setPerfiles] = useState<Record<Participante, PerfilId>>({
-    openai: "optimista",
-    mistral: "esceptico",
+    openai: "analitica",
+    mistral: "esceptica",
   })
+  // Personalidad cuyo gesto hace cada avatar (la elegida o la que se está
+  // mirando con el ratón o el teclado); "n" fuerza repetir la animación.
+  const [previa, setPrevia] = useState<
+    Record<Participante, { perfil: PerfilId; n: number }>
+  >({
+    openai: { perfil: "analitica", n: 0 },
+    mistral: { perfil: "esceptica", n: 0 },
+  })
+  const verGesto = (p: Participante, perfil: PerfilId) =>
+    setPrevia((s) => ({ ...s, [p]: { perfil, n: s[p].n + 1 } }))
   const [rondas, setRondas] = useState(RONDAS.defecto)
   const [modo, setModo] = useState<Modo>("servidor")
+
+  // --- Resultado ---
   const [turnos, setTurnos] = useState<TurnoUI[]>([])
   const [moderacion, setModeracion] = useState<Moderacion | null>(null)
   const [moderando, setModerando] = useState(false)
@@ -94,8 +92,166 @@ export function Debate({
   const [error, setError] = useState<ErrorUI | null>(null)
   const [busy, setBusy] = useState(false)
   const [segundos, setSegundos] = useState(0)
+
+  // --- Navegación (solo con los datos ya recibidos) ---
+  const [filtro, setFiltro] = useState<Filtro>("todos")
+  const [seleccionado, setSeleccionado] = useState<number | null>(null)
+  /** true = mostrar siempre la última intervención (sigue al debate en vivo). */
+  const [seguir, setSeguir] = useState(true)
+  const [reproduciendo, setReproduciendo] = useState(false)
+
+  // --- Voz ---
+  const [voz, setVoz] = useState(true)
+  /** Qué se está leyendo en voz alta: el orden de un turno o la conclusión. */
+  const [hablando, setHablando] = useState<number | "conclusion" | null>(null)
+  const [avisoVoz, setAvisoVoz] = useState("")
+  const vozRef = useRef<AbortController | null>(null)
+  // Objeto estable y mutable: lo escribe el analizador de audio y lo lee el avatar.
+  const [nivelVoz] = useState<NivelVoz>(() => ({ actual: 0 }))
+
   const abortRef = useRef<AbortController | null>(null)
-  const resultadoRef = useRef<HTMLDivElement | null>(null)
+  const resultadoRef = useRef<HTMLHeadingElement | null>(null)
+
+  const visibles = useMemo(
+    () =>
+      filtro === "todos"
+        ? turnos
+        : turnos.filter((t) => t.participante === filtro),
+    [turnos, filtro]
+  )
+  const pos =
+    visibles.length === 0
+      ? -1
+      : seguir
+        ? visibles.length - 1
+        : Math.max(
+            0,
+            visibles.findIndex((t) => t.orden === seleccionado)
+          )
+  const actual = pos >= 0 ? visibles[pos] : undefined
+  const esUltimo = pos === visibles.length - 1
+
+  function irA(i: number) {
+    if (!visibles.length) return
+    detenerVoz()
+    const j = Math.min(Math.max(i, 0), visibles.length - 1)
+    setSeleccionado(visibles[j].orden)
+    setSeguir(j === visibles.length - 1)
+    if (j === visibles.length - 1) setReproduciendo(false)
+  }
+
+  function cambiarFiltro(f: Filtro) {
+    detenerVoz()
+    setFiltro(f)
+    const lista =
+      f === "todos" ? turnos : turnos.filter((t) => t.participante === f)
+    setSeleccionado(lista[0]?.orden ?? null)
+    setSeguir(lista.length <= 1)
+    setReproduciendo(false)
+  }
+
+  function alternarReproduccion() {
+    detenerVoz()
+    if (reproduciendo) return setReproduciendo(false)
+    if (esUltimo) {
+      setSeleccionado(visibles[0].orden)
+      setSeguir(false)
+    }
+    setReproduciendo(true)
+  }
+
+  // --- Voz: leer un turno o la conclusión ---
+  const conclusionTexto = moderacion
+    ? `Conclusión de la moderadora. Acuerdos: ${moderacion.acuerdos.join(". ")}. Desacuerdos: ${moderacion.desacuerdos.join(". ")}. Cuestión abierta: ${moderacion.cuestion_abierta}`
+    : ""
+
+  async function decir(obj: TurnoUI | "conclusion", signal: AbortSignal) {
+    const clave = obj === "conclusion" ? "conclusion" : obj.orden
+    setHablando(clave)
+    setAvisoVoz("")
+    try {
+      const modo = await hablar(
+        obj === "conclusion"
+          ? {
+              texto: conclusionTexto,
+              quien: "moderadora",
+              signal,
+              nivel: nivelVoz,
+            }
+          : {
+              texto: obj.texto,
+              quien: obj.participante,
+              perfil: obj.perfil,
+              signal,
+              nivel: nivelVoz,
+            }
+      )
+      if (modo === "navegador")
+        setAvisoVoz(
+          "La API de voz no respondió: se está usando la voz del navegador."
+        )
+    } catch (e) {
+      if ((e as Error).name !== "AbortError")
+        setAvisoVoz(`No se pudo reproducir la voz: ${(e as Error).message}`)
+    } finally {
+      setHablando((h) => (h === clave ? null : h))
+    }
+  }
+
+  function detenerVoz() {
+    vozRef.current?.abort()
+    vozRef.current = null
+    setHablando(null)
+  }
+
+  /** Botón Escuchar / Detener (turno actual o conclusión). */
+  function escuchar(obj: TurnoUI | "conclusion") {
+    const clave = obj === "conclusion" ? "conclusion" : obj.orden
+    const yaHablaba = hablando === clave
+    setReproduciendo(false)
+    detenerVoz()
+    if (yaHablaba) return
+    const ac = new AbortController()
+    vozRef.current = ac
+    void decir(obj, ac.signal)
+  }
+
+  // Al desmontar, se corta cualquier audio.
+  useEffect(() => () => vozRef.current?.abort(), [])
+
+  // Reproducción automática. Sin voz avanza cada pocos segundos; con voz lee
+  // el turno y avanza cuando termina el audio. Se detiene en el último turno
+  // o al iniciar otro debate.
+  useEffect(() => {
+    if (!reproduciendo || !actual) return
+    let cancelado = false
+    let t: ReturnType<typeof setTimeout> | undefined
+    const ac = new AbortController()
+    const avanzar = () => {
+      if (cancelado) return
+      if (pos >= visibles.length - 1) return setReproduciendo(false)
+      const j = pos + 1
+      setSeleccionado(visibles[j].orden)
+      setSeguir(j === visibles.length - 1)
+      if (!voz && j === visibles.length - 1) setReproduciendo(false)
+    }
+    if (voz) {
+      Promise.resolve()
+        .then(() => decir(actual, ac.signal))
+        .then(() => {
+          if (!cancelado) t = setTimeout(avanzar, 700)
+        })
+    } else {
+      t = setTimeout(avanzar, PAUSA_REPRODUCCION_MS)
+    }
+    return () => {
+      cancelado = true
+      ac.abort()
+      if (t) clearTimeout(t)
+    }
+    // decir() solo usa refs y setters; no debe reiniciar la reproducción.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reproduciendo, pos, visibles, voz, actual])
 
   // Cronómetro mientras el debate está en curso.
   useEffect(() => {
@@ -108,23 +264,33 @@ export function Debate({
     return () => clearInterval(t)
   }, [busy])
 
+  const preguntaValida = pregunta.trim().length > 0
+
   async function debatir() {
+    // Una pregunta vacía o con solo espacios no genera ninguna petición.
+    if (busy || !preguntaValida) return
     setTurnos([])
     setModeracion(null)
+    setModerando(false)
     setJson("")
     setError(null)
     setSegundos(0)
+    // Reinicio de la navegación.
+    setFiltro("todos")
+    setSeleccionado(null)
+    setSeguir(true)
+    setReproduciendo(false)
+    detenerVoz()
     setBusy(true)
     const ac = new AbortController()
     abortRef.current = ac
-    setTimeout(
-      () =>
-        resultadoRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        }),
-      50
-    )
+    setTimeout(() => {
+      resultadoRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      })
+      resultadoRef.current?.focus({ preventScroll: true })
+    }, 60)
     try {
       if (modo === "servidor") await enServidor(ac.signal)
       else await enNavegador(ac.signal)
@@ -132,6 +298,7 @@ export function Debate({
       if ((e as Error).name === "AbortError") return
       setError({
         parte: e instanceof ErrorStream ? NOMBRE[e.proveedor] : undefined,
+        quien: e instanceof ErrorStream ? quienDe(e.proveedor) : undefined,
         mensaje: (e as Error).message,
       })
     } finally {
@@ -141,26 +308,41 @@ export function Debate({
     }
   }
 
-  // Modo servidor: una sola petición a POST /api/debate.
+  // Modo servidor: POST /api/debate con "stream": true. Las intervenciones
+  // llegan una a una (NDJSON) y se pueden leer mientras DeepSeek modera.
   async function enServidor(signal: AbortSignal) {
     const res = await fetch("/api/debate", {
       method: "POST",
       signal,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pregunta, perfiles, rondas }),
+      body: JSON.stringify({
+        pregunta: pregunta.trim(),
+        perfiles,
+        rondas,
+        stream: true,
+      }),
     })
-    const data = await res.json()
-    setJson(JSON.stringify(data, null, 2))
-    if (data.turnos) setTurnos(data.turnos)
-    if (!res.ok) {
-      setError({
-        parte: data.error?.proveedor,
-        mensaje: `${data.error?.mensaje ?? `HTTP ${res.status}`}${data.error?.tipo ? ` [${data.error.tipo}]` : ""}`,
-        detalles: data.error?.detalles,
-      })
+    if (!res.ok || !res.body) {
+      const data = await res.json().catch(() => ({}))
+      setJson(JSON.stringify(data, null, 2))
+      setError(errorDe(data, res.status))
       return
     }
-    setModeracion(data.moderacion)
+    for await (const linea of readLines(res.body)) {
+      const ev = JSON.parse(linea)
+      if (ev.tipo === "turno") {
+        setTurnos((ts) => [...ts, ev.turno])
+      } else if (ev.tipo === "moderando") {
+        setModerando(true)
+      } else if (ev.tipo === "fin") {
+        setModeracion(ev.resultado.moderacion)
+        setJson(JSON.stringify(ev.resultado, null, 2))
+      } else if (ev.tipo === "error") {
+        if (Array.isArray(ev.turnos)) setTurnos(ev.turnos)
+        setJson(JSON.stringify(ev, null, 2))
+        setError(errorDe(ev, ev.status))
+      }
+    }
   }
 
   // Modo navegador (Vercel): el cliente orquesta los turnos; OpenAI y Mistral
@@ -175,6 +357,7 @@ export function Debate({
     const hechos: TurnoUI[] = []
     for (const { ronda, participante } of ordenTurnos(cfg.rondas, cfg.inicia)) {
       const turno: TurnoUI = {
+        orden: hechos.length + 1,
         ronda,
         participante,
         perfil: cfg.perfiles[participante],
@@ -224,8 +407,18 @@ export function Debate({
 
   return (
     <div className="flex flex-col gap-12">
-      {/* --- Configuración ------------------------------------------------ */}
-      <section className={`${panel} flex flex-col gap-8 p-5 sm:p-8`}>
+      {/* --- 1. Configuración ------------------------------------------- */}
+      <GlassCard
+        glassVariant="liquid-refract"
+        liquidProps={{ refraction: 38, blur: 7, saturation: 1.6, bezel: 0.3 }}
+        surfaceClassName="rounded-3xl bg-white/[0.05] shadow-[0_30px_70px_-30px_rgba(0,0,0,0.7)]"
+        className="brillo-cristal relative gap-8 rounded-3xl p-5 text-base sm:p-8"
+        aria-labelledby="titulo-config"
+      >
+        <h2 id="titulo-config" className="sr-only">
+          Configuración del debate
+        </h2>
+
         <div className="flex flex-col gap-3">
           <label htmlFor="pregunta" className={etiqueta}>
             La cuestión
@@ -234,18 +427,32 @@ export function Debate({
             id="pregunta"
             rows={2}
             maxLength={500}
-            className="w-full resize-none border-b border-cereza bg-transparent pb-2 font-serif text-2xl leading-snug text-crema italic placeholder:text-crema/30 focus:border-granate focus:outline-none sm:text-3xl"
+            aria-describedby="ayuda-pregunta"
+            aria-invalid={!preguntaValida}
+            className="neu-hundido field-sizing-content min-h-[4.5rem] w-full resize-none rounded-2xl px-4 py-3 font-serif text-lg leading-snug text-ceniza placeholder:text-ceniza/35 focus:outline-none sm:text-xl"
             placeholder="Escribe una pregunta para debatir…"
             value={pregunta}
             onChange={(e) => setPregunta(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault()
+                void debatir()
+              }
+            }}
           />
+          <p id="ayuda-pregunta" className="text-xs text-ceniza/55">
+            {preguntaValida
+              ? "Ctrl + Enter para empezar."
+              : "Escribe una pregunta: no se puede debatir una pregunta vacía."}
+          </p>
           <div className="flex flex-wrap gap-2">
             {SUGERENCIAS.filter((s) => s !== pregunta).map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => setPregunta(s)}
-                className="rounded-full border border-cereza/70 px-3 py-1 text-xs text-crema/60 transition hover:border-granate hover:bg-cereza/40 hover:text-crema"
+                disabled={busy}
+                className="neu-elevado neu-boton rounded-full px-3 py-1.5 text-left text-xs text-ceniza/70"
               >
                 {s}
               </button>
@@ -253,69 +460,112 @@ export function Debate({
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2">
           {(["openai", "mistral"] as const).map((p) => (
-            <fieldset key={p} className="flex flex-col gap-3">
+            <fieldset key={p} className="flex min-w-0 flex-col gap-3">
               <legend className="mb-3 flex w-full items-center gap-3">
-                <span
-                  className={`grid size-9 place-items-center rounded-full font-serif text-lg font-semibold ${ESTILO[p].avatar}`}
-                >
-                  {ESTILO[p].inicial}
-                </span>
+                <AvatarIA
+                  quien={p}
+                  size={56}
+                  gesto={GESTO_PERFIL[previa[p].perfil].accion}
+                  gestoClave={previa[p].n}
+                />
                 <span className="flex flex-col">
-                  <span className="font-serif text-xl">{NOMBRE[p]}</span>
-                  <span className="font-mono text-[0.65rem] text-crema/40">
+                  <span className="font-serif text-xl">
+                    Personalidad de {NOMBRE[p]}
+                  </span>
+                  <span className="font-mono text-[0.65rem] text-ceniza/45">
                     {modelos[p]}
                   </span>
                 </span>
               </legend>
-              <div className="flex flex-wrap gap-2">
-                {Object.values(PERFILES).map((pf) => {
-                  const activo = perfiles[p] === pf.id
-                  return (
-                    <button
-                      key={pf.id}
-                      type="button"
-                      title={pf.descripcion}
-                      aria-pressed={activo}
-                      onClick={() =>
+              <div
+                role="radiogroup"
+                aria-label={`Personalidad de ${NOMBRE[p]}`}
+                aria-describedby={`desc-${p}`}
+                className="flex flex-wrap gap-2"
+              >
+                {Object.values(PERFILES).map((pf) => (
+                  <label
+                    key={pf.id}
+                    className="cursor-pointer"
+                    onMouseEnter={() => !busy && verGesto(p, pf.id as PerfilId)}
+                    onMouseLeave={() =>
+                      previa[p].perfil !== perfiles[p] &&
+                      verGesto(p, perfiles[p])
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name={`perfil-${p}`}
+                      value={pf.id}
+                      checked={perfiles[p] === pf.id}
+                      disabled={busy}
+                      onChange={() => {
                         setPerfiles((s) => ({ ...s, [p]: pf.id as PerfilId }))
-                      }
-                      className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                        activo
-                          ? "border-granate bg-granate text-crema shadow-[0_0_20px_-4px_#ad2831]"
-                          : "border-cereza/70 text-crema/60 hover:border-granate/70 hover:text-crema"
-                      }`}
-                    >
+                        verGesto(p, pf.id as PerfilId)
+                      }}
+                      onFocus={() => verGesto(p, pf.id as PerfilId)}
+                      className="peer sr-only"
+                    />
+                    <span className="neu-elevado neu-boton inline-block rounded-full px-3 py-1.5 text-xs text-ceniza/75 peer-checked:font-semibold peer-checked:ring-1 peer-checked:ring-salvia/70 peer-disabled:cursor-not-allowed peer-disabled:opacity-50">
                       {pf.nombre}
-                    </button>
-                  )
-                })}
+                    </span>
+                  </label>
+                ))}
               </div>
-              <p className="min-h-10 font-serif text-base text-rosa/80 italic">
+              <p
+                id={`desc-${p}`}
+                aria-live="polite"
+                className="neu-hundido min-h-14 rounded-xl px-3 py-2 text-sm text-ceniza/80"
+              >
+                <strong className="font-medium text-salvia">
+                  {PERFILES[perfiles[p]].nombre}:
+                </strong>{" "}
                 {PERFILES[perfiles[p]].descripcion}
+                <span className="mt-1 block text-xs text-ceniza/50">
+                  Su avatar {GESTO_PERFIL[perfiles[p]].texto}.
+                </span>
               </p>
             </fieldset>
           ))}
         </div>
 
-        <div className="flex flex-col gap-6 border-t border-cereza/50 pt-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-6 border-t border-ceniza/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-wrap gap-6">
             <Segmentado
               titulo="Rondas"
               valor={String(rondas)}
+              deshabilitado={busy}
               opciones={Array.from(
                 { length: RONDAS.max - RONDAS.min + 1 },
                 (_, i) => {
                   const n = RONDAS.min + i
-                  return { valor: String(n), texto: ROMANO[n] }
+                  return {
+                    valor: String(n),
+                    texto: ROMANO[n],
+                    etiqueta: `${n} ${n === 1 ? "ronda" : "rondas"}`,
+                  }
                 }
               )}
               onChange={(v) => setRondas(Number(v))}
             />
             <Segmentado
+              titulo="Voz"
+              valor={voz ? "si" : "no"}
+              opciones={[
+                { valor: "si", texto: "🔊 Con voz", etiqueta: "Con voz" },
+                { valor: "no", texto: "Sin voz" },
+              ]}
+              onChange={(v) => {
+                if (v === "no") detenerVoz()
+                setVoz(v === "si")
+              }}
+            />
+            <Segmentado
               titulo="Ejecución"
               valor={modo}
+              deshabilitado={busy}
               opciones={[
                 { valor: "servidor", texto: "Servidor" },
                 { valor: "navegador", texto: "Navegador → Ollama" },
@@ -324,12 +574,12 @@ export function Debate({
             />
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             {busy && (
               <button
                 type="button"
                 onClick={() => abortRef.current?.abort()}
-                className="rounded-full border border-cereza px-5 py-3 text-sm text-crema/70 transition hover:border-granate hover:text-crema"
+                className="neu-elevado neu-boton rounded-full px-5 py-2.5 text-sm text-ceniza/80"
               >
                 Cancelar
               </button>
@@ -337,95 +587,257 @@ export function Debate({
             <button
               type="button"
               onClick={debatir}
-              disabled={busy || !pregunta.trim()}
-              className="group rounded-full bg-gradient-to-r from-vino to-granate px-7 py-3 font-serif text-xl text-crema italic shadow-[0_10px_40px_-10px_#ad2831] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+              disabled={busy || !preguntaValida}
+              aria-busy={busy}
+              className="neu-primario neu-boton rounded-full px-6 py-2.5 text-sm font-semibold"
             >
-              {busy ? "Debatiendo…" : "Abrir el debate"}
-              <span className="ml-2 inline-block transition group-hover:translate-x-1">
-                →
-              </span>
+              {busy ? "Generando debate…" : "Empezar debate →"}
             </button>
           </div>
         </div>
-      </section>
+      </GlassCard>
 
-      {/* --- Resultado ---------------------------------------------------- */}
+      {/* --- 2. Debate y síntesis --------------------------------------- */}
       {hayResultado && (
-        <section ref={resultadoRef} className="flex scroll-mt-8 flex-col gap-8">
+        <section
+          className="flex flex-col gap-8"
+          aria-labelledby="titulo-sesion"
+        >
           <div className="text-center">
             <p className={etiqueta}>Sesión</p>
-            <h2 className="mx-auto mt-2 max-w-2xl font-serif text-3xl leading-tight text-balance italic sm:text-4xl">
+            <h2
+              id="titulo-sesion"
+              ref={resultadoRef}
+              tabIndex={-1}
+              className="mx-auto mt-2 max-w-2xl scroll-mt-8 font-serif text-2xl leading-tight text-balance focus:outline-none sm:text-3xl"
+            >
               «{pregunta.trim()}»
             </h2>
+            <p className="mt-2 text-xs text-ceniza/55">
+              {NOMBRE.openai} · {PERFILES[perfiles.openai].nombre}
+              {"  —  "}
+              {NOMBRE.mistral} · {PERFILES[perfiles.mistral].nombre}
+            </p>
           </div>
 
-          {busy && modo === "servidor" && turnos.length === 0 && (
+          {busy && turnos.length === 0 && !error && (
             <Espera
-              texto="Las voces están deliberando"
-              detalle={`El servidor genera las ${rondas * 2} intervenciones y la síntesis de DeepSeek · ${segundos} s`}
+              quienes={["openai", "moderadora", "mistral"]}
+              texto="Preparando la primera intervención"
+              detalle={`${segundos} s`}
             />
           )}
 
           {turnos.length > 0 && (
-            <ol className="flex flex-col gap-5">
-              {turnos.map((t, i) => (
-                <li key={i} className="aparecer flex flex-col gap-5">
-                  {(i === 0 || turnos[i - 1].ronda !== t.ronda) && (
-                    <div className="flex items-center gap-4 text-rosa/60">
-                      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-cereza" />
-                      <span className="font-serif text-sm tracking-[0.3em] uppercase">
-                        Ronda {ROMANO[t.ronda]}
-                      </span>
-                      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-cereza" />
-                    </div>
+            <GlassCard
+              glassVariant="frosted"
+              className="brillo-cristal relative gap-6 rounded-3xl p-4 text-base sm:p-6 dark:border-white/15 dark:bg-white/[0.06]"
+              role="group"
+              aria-label="Intervenciones del debate"
+              onKeyDown={(e) => {
+                if (e.target instanceof HTMLTextAreaElement) return
+                if (e.key === "ArrowLeft") irA(pos - 1)
+                if (e.key === "ArrowRight") irA(pos + 1)
+              }}
+            >
+              {/* Barra: filtro y contador */}
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <Segmentado
+                  titulo="Mostrar"
+                  valor={filtro}
+                  opciones={[
+                    { valor: "todos", texto: "Todos" },
+                    { valor: "openai", texto: NOMBRE.openai },
+                    { valor: "mistral", texto: NOMBRE.mistral },
+                  ]}
+                  onChange={(v) => cambiarFiltro(v as Filtro)}
+                />
+                <p
+                  className="neu-hundido rounded-full px-4 py-2 text-sm text-ceniza"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {visibles.length ? (
+                    <>
+                      Turno <strong>{pos + 1}</strong> de{" "}
+                      <strong>{visibles.length}</strong>
+                      {busy && !moderando && filtro === "todos" ? "…" : ""}
+                    </>
+                  ) : (
+                    "Sin intervenciones de este participante todavía"
                   )}
-                  <Intervencion turno={t} />
-                </li>
-              ))}
-            </ol>
+                </p>
+              </div>
+
+              {actual && (
+                <Intervencion
+                  key={actual.orden}
+                  turno={actual}
+                  hablando={hablando === actual.orden}
+                  nivel={nivelVoz}
+                />
+              )}
+
+              {/* Línea de tiempo */}
+              {visibles.length > 1 && (
+                <ol className="flex flex-wrap justify-center gap-2">
+                  {visibles.map((t, i) => (
+                    <li key={t.orden}>
+                      <button
+                        type="button"
+                        onClick={() => irA(i)}
+                        aria-label={`Ir al turno ${i + 1}: ${NOMBRE[t.participante]}`}
+                        aria-current={i === pos ? "step" : undefined}
+                        className={`block h-2.5 rounded-full transition-all ${
+                          i === pos
+                            ? "w-8 bg-salvia"
+                            : t.participante === "openai"
+                              ? "w-2.5 bg-ceniza/40 hover:bg-ceniza/70"
+                              : "w-2.5 bg-abeto hover:bg-salvia/70"
+                        }`}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {/* Controles */}
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => irA(pos - 1)}
+                  disabled={pos <= 0}
+                  className="neu-elevado neu-boton rounded-full px-4 py-2 text-sm text-ceniza/85"
+                >
+                  ← Anterior
+                </button>
+                <button
+                  type="button"
+                  onClick={alternarReproduccion}
+                  disabled={visibles.length < 2}
+                  aria-pressed={reproduciendo}
+                  className="neu-elevado neu-boton min-w-32 rounded-full px-4 py-2 text-sm text-ceniza/85"
+                >
+                  {reproduciendo
+                    ? "❚❚ Pausar"
+                    : voz
+                      ? "▶ Reproducir con voz"
+                      : "▶ Reproducir"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => irA(pos + 1)}
+                  disabled={esUltimo}
+                  className="neu-elevado neu-boton rounded-full px-4 py-2 text-sm text-ceniza/85"
+                >
+                  Siguiente →
+                </button>
+                {voz && actual && !actual.enCurso && (
+                  <button
+                    type="button"
+                    onClick={() => escuchar(actual)}
+                    aria-pressed={hablando === actual.orden}
+                    className="neu-elevado neu-boton rounded-full px-4 py-2 text-sm text-ceniza/85"
+                  >
+                    {hablando === actual.orden
+                      ? "■ Detener voz"
+                      : "🔊 Escuchar"}
+                  </button>
+                )}
+              </div>
+              {avisoVoz && (
+                <p className="text-center text-xs text-salvia" role="status">
+                  {avisoVoz}
+                </p>
+              )}
+              <p className="-mt-2 text-center text-[0.7rem] text-ceniza/45">
+                También puedes usar las flechas ← → del teclado.
+              </p>
+            </GlassCard>
+          )}
+
+          {busy && turnos.length > 0 && !moderando && !error && (
+            <p className="text-center text-sm text-ceniza/60" role="status">
+              Generando la siguiente intervención… · {segundos} s
+            </p>
           )}
 
           {moderando && !moderacion && !error && (
             <Espera
-              texto="La moderadora está redactando su síntesis"
-              detalle={`DeepSeek (${modelos.ollama}) en tu ordenador · ${segundos} s`}
+              quienes={["moderadora"]}
+              texto="La moderadora está preparando la conclusión"
+              detalle={`DeepSeek (${modelos.ollama}) en tu ordenador · ${segundos} s. Ya puedes recorrer las intervenciones.`}
             />
           )}
 
           {error && (
-            <div className="aparecer rounded-2xl border border-granate/70 bg-vino/25 p-5">
-              <p className={etiqueta}>Incidencia</p>
-              <p className="mt-1 font-serif text-2xl">
-                {error.parte
-                  ? `Ha fallado ${error.parte}`
-                  : "No se pudo debatir"}
-              </p>
-              <p className="mt-2 text-sm whitespace-pre-wrap text-crema/80">
-                {error.mensaje}
-              </p>
-              {error.detalles?.length ? (
-                <ul className="mt-2 list-disc pl-5 text-sm text-crema/70">
-                  {error.detalles.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
+            <GlassCard
+              glassVariant="frosted"
+              role="alert"
+              className="brillo-cristal relative gap-4 rounded-3xl p-5 text-base sm:flex-row sm:items-start dark:border-salvia/40 dark:bg-abeto/20"
+            >
+              {error.quien && (
+                <AvatarIA quien={error.quien} size={60} estado="error" />
+              )}
+              <div className="flex flex-1 flex-col gap-2">
+                <p className={etiqueta}>Incidencia</p>
+                <p className="font-serif text-2xl">
+                  {error.parte
+                    ? `Ha fallado ${error.parte}`
+                    : "No se pudo completar el debate"}
+                </p>
+                <p className="text-sm whitespace-pre-wrap text-ceniza/85">
+                  {error.mensaje}
+                </p>
+                {error.detalles?.length ? (
+                  <ul className="list-disc pl-5 text-sm text-ceniza/75">
+                    {error.detalles.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={debatir}
+                    disabled={busy || !preguntaValida}
+                    className="neu-primario neu-boton rounded-full px-5 py-2 text-sm font-semibold"
+                  >
+                    ↻ Reintentar
+                  </button>
+                  <span className="text-xs text-ceniza/55">
+                    Se conservan la pregunta y las personalidades.
+                  </span>
+                </div>
+              </div>
+            </GlassCard>
           )}
 
           {moderacion && (
-            <Veredicto moderacion={moderacion} modelo={modelos.ollama} />
+            <Conclusion
+              moderacion={moderacion}
+              modelo={modelos.ollama}
+              voz={voz}
+              hablando={hablando === "conclusion"}
+              nivel={nivelVoz}
+              onEscuchar={() => escuchar("conclusion")}
+            />
           )}
 
           {json && (
-            <details className="group rounded-2xl border border-cereza/50 px-5 py-3 text-crema/60">
-              <summary className="cursor-pointer text-xs tracking-[0.25em] uppercase marker:text-granate">
-                Respuesta JSON de /api/debate
-              </summary>
-              <pre className="mt-3 max-h-96 overflow-auto font-mono text-[0.7rem] leading-relaxed whitespace-pre-wrap text-crema/70">
-                {json}
-              </pre>
-            </details>
+            <GlassCard
+              glassVariant="subtle"
+              className="gap-0 rounded-2xl px-5 py-3 text-ceniza/65 dark:border-white/10"
+            >
+              <details>
+                <summary className="cursor-pointer text-xs tracking-[0.25em] uppercase marker:text-salvia">
+                  Respuesta JSON de /api/debate
+                </summary>
+                <pre className="mt-3 max-h-96 overflow-auto font-mono text-[0.7rem] leading-relaxed whitespace-pre-wrap text-ceniza/75">
+                  {json}
+                </pre>
+              </details>
+            </GlassCard>
           )}
         </section>
       )}
@@ -433,76 +845,111 @@ export function Debate({
   )
 }
 
-function Intervencion({ turno: t }: { turno: TurnoUI }) {
-  const e = ESTILO[t.participante]
+function Intervencion({
+  turno: t,
+  hablando,
+  nivel,
+}: {
+  turno: TurnoUI
+  hablando: boolean
+  nivel: NivelVoz
+}) {
   return (
-    <article className={`flex flex-col gap-3 sm:flex-row ${e.lado}`}>
-      <span
-        className={`grid size-11 shrink-0 place-items-center rounded-full font-serif text-xl font-semibold shadow-lg ${e.avatar}`}
-        aria-hidden
-      >
-        {e.inicial}
-      </span>
-      <div
-        className={`flex-1 rounded-3xl border p-5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.9)] ${e.burbuja}`}
-      >
-        <p className={`flex flex-wrap items-baseline gap-x-2 ${e.cabecera}`}>
-          <span className="font-serif text-xl">{NOMBRE[t.participante]}</span>
-          <span className="text-[0.65rem] tracking-[0.2em] text-rosa uppercase">
-            {PERFILES[t.perfil].nombre}
-          </span>
-        </p>
-        <p className="mt-2 text-[0.95rem] leading-relaxed whitespace-pre-wrap text-crema/90">
-          {t.texto}
-          {t.enCurso && (
-            <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-granate align-middle" />
-          )}
-        </p>
-      </div>
-    </article>
+    <GlassCard
+      glassVariant="liquid"
+      className={`aparecer brillo-cristal relative gap-4 rounded-2xl p-5 text-base sm:p-6 ${TINTE[t.participante]}`}
+    >
+      <header className="flex flex-wrap items-center gap-3">
+        <AvatarIA
+          quien={t.participante}
+          size={52}
+          estado={t.enCurso || hablando ? "hablando" : "reposo"}
+          gesto={GESTO_PERFIL[t.perfil].accion}
+          gestoClave={t.orden}
+          nivel={hablando ? nivel : undefined}
+        />
+        <div className="flex flex-col">
+          <h3 className="font-serif text-xl">{NOMBRE[t.participante]}</h3>
+          <p className="text-xs text-ceniza/55">Ronda {ROMANO[t.ronda]}</p>
+        </div>
+        <span className="neu-hundido ml-auto rounded-full px-3 py-1 text-xs text-salvia">
+          Personalidad: {PERFILES[t.perfil].nombre}
+        </span>
+      </header>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap text-ceniza/95">
+        {t.texto}
+        {t.enCurso && (
+          <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-salvia align-middle" />
+        )}
+      </p>
+    </GlassCard>
   )
 }
 
-function Veredicto({
+function Conclusion({
   moderacion: m,
   modelo,
+  voz,
+  hablando,
+  nivel,
+  onEscuchar,
 }: {
   moderacion: Moderacion
   modelo: string
+  voz: boolean
+  hablando: boolean
+  nivel: NivelVoz
+  onEscuchar: () => void
 }) {
   return (
-    <article className="aparecer relative overflow-hidden rounded-3xl bg-crema p-6 text-caoba shadow-[0_40px_100px_-30px_rgba(173,40,49,0.6)] sm:p-10">
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-caoba via-vino to-granate"
-      />
+    <GlassCard
+      glassVariant="liquid-refract"
+      liquidProps={{ refraction: 30, blur: 8, saturation: 1.7, bezel: 0.28 }}
+      surfaceClassName="aparecer rounded-3xl bg-salvia/[0.12] ring-1 ring-salvia/45 shadow-[0_0_70px_-20px_rgba(132,169,140,0.6),0_30px_60px_-30px_rgba(0,0,0,0.7)]"
+      className="brillo-cristal relative gap-0 rounded-3xl p-6 text-base text-ceniza sm:p-10"
+      role="region"
+      aria-labelledby="titulo-conclusion"
+    >
       <header className="flex flex-col items-center gap-2 text-center">
-        <span className="grid size-12 place-items-center rounded-full bg-caoba font-serif text-xl text-crema">
-          D
-        </span>
-        <p className="text-[0.65rem] tracking-[0.35em] text-vino uppercase">
-          Síntesis de la moderadora
+        <AvatarIA
+          quien="moderadora"
+          size={84}
+          estado={hablando ? "hablando" : "exito"}
+          nivel={hablando ? nivel : undefined}
+        />
+        <p className="neu-hundido rounded-full px-3 py-1 text-[0.65rem] tracking-[0.3em] text-salvia uppercase">
+          Moderadora · DeepSeek
         </p>
-        <h3 className="font-serif text-4xl font-medium">Veredicto</h3>
-        <p className="font-mono text-[0.65rem] text-caoba/50">
-          DeepSeek · {modelo} · Ollama
+        <h3 id="titulo-conclusion" className="font-serif text-4xl">
+          Conclusión
+        </h3>
+        <p className="font-mono text-[0.65rem] text-ceniza/50">
+          {modelo} · Ollama
         </p>
+        {voz && (
+          <button
+            type="button"
+            onClick={onEscuchar}
+            aria-pressed={hablando}
+            className="neu-elevado neu-boton mt-2 rounded-full px-4 py-2 text-sm text-ceniza/85"
+          >
+            {hablando ? "■ Detener voz" : "🔊 Escuchar la conclusión"}
+          </button>
+        )}
       </header>
 
-      <div className="mt-8 grid gap-8 sm:grid-cols-2">
+      <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <Lista titulo="Acuerdos" simbolo="∴" items={m.acuerdos} />
         <Lista titulo="Desacuerdos" simbolo="≠" items={m.desacuerdos} />
       </div>
 
-      <blockquote className="mt-10 border-t border-caoba/15 pt-8 text-center">
-        <p className="text-[0.65rem] tracking-[0.35em] text-vino uppercase">
-          Cuestión abierta
-        </p>
-        <p className="mx-auto mt-3 max-w-2xl font-serif text-2xl leading-snug text-balance text-cereza italic sm:text-3xl">
+      <blockquote className="neu-hundido mt-8 rounded-2xl px-5 py-6 text-center">
+        <p className={etiqueta}>Cuestión abierta</p>
+        <p className="mx-auto mt-3 max-w-2xl font-serif text-xl leading-snug text-balance sm:text-2xl">
           «{m.cuestion_abierta}»
         </p>
       </blockquote>
-    </article>
+    </GlassCard>
   )
 }
 
@@ -516,42 +963,88 @@ function Lista({
   items: string[]
 }) {
   return (
-    <div>
-      <h4 className="flex items-center gap-2 border-b border-caoba/15 pb-2 font-serif text-2xl">
-        <span className="text-granate">{simbolo}</span> {titulo}
+    <div className="neu-elevado rounded-2xl p-5">
+      <h4 className="flex items-center gap-2 border-b border-ceniza/10 pb-2 font-serif text-2xl">
+        <span className="text-salvia" aria-hidden>
+          {simbolo}
+        </span>{" "}
+        {titulo}
       </h4>
       <ul className="mt-3 flex flex-col gap-3">
         {items.length ? (
           items.map((it, i) => (
-            <li key={i} className="flex gap-3 text-sm leading-relaxed">
-              <span className="font-serif text-lg leading-none text-granate">
+            <li
+              key={i}
+              className="flex gap-3 text-sm leading-relaxed text-ceniza/90"
+            >
+              <span
+                className="w-7 shrink-0 font-serif text-lg leading-none text-salvia"
+                aria-hidden
+              >
                 {ROMANO[i + 1] || i + 1}
               </span>
               <span>{it}</span>
             </li>
           ))
         ) : (
-          <li className="text-sm text-caoba/50 italic">Ninguno señalado.</li>
+          <li className="text-sm text-ceniza/55 italic">Ninguno señalado.</li>
         )}
       </ul>
     </div>
   )
 }
 
-function Espera({ texto, detalle }: { texto: string; detalle: string }) {
+function quienDe(parte: string): QuienIA {
+  return parte === "openai" || parte === "mistral" ? parte : "moderadora"
+}
+
+function errorDe(
+  data: {
+    error?: {
+      proveedor?: string
+      parte?: string
+      mensaje?: string
+      tipo?: string
+      detalles?: string[]
+    }
+  },
+  status: number
+): ErrorUI {
+  const e = data.error
+  return {
+    parte: e?.proveedor,
+    quien: e?.parte ? quienDe(e.parte) : undefined,
+    mensaje: `${e?.mensaje ?? `HTTP ${status}`}${e?.tipo ? ` [${e.tipo}]` : ""}`,
+    detalles: e?.detalles,
+  }
+}
+
+function Espera({
+  quienes,
+  texto,
+  detalle,
+}: {
+  quienes: QuienIA[]
+  texto: string
+  detalle: string
+}) {
   return (
-    <div className="aparecer flex flex-col items-center gap-3 py-6 text-center">
-      <div className="flex gap-2" aria-hidden>
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className="size-2.5 animate-bounce rounded-full bg-granate"
-            style={{ animationDelay: `${i * 150}ms` }}
+    <div
+      className="aparecer flex flex-col items-center gap-4 py-6 text-center"
+      role="status"
+    >
+      <div className="flex items-end gap-5" aria-hidden>
+        {quienes.map((q) => (
+          <AvatarIA
+            key={q}
+            quien={q}
+            size={q === "moderadora" && quienes.length > 1 ? 84 : 64}
+            estado="pensando"
           />
         ))}
       </div>
-      <p className="font-serif text-2xl italic">{texto}</p>
-      <p className="text-xs text-crema/50">{detalle}</p>
+      <p className="font-serif text-xl">{texto}</p>
+      <p className="max-w-md text-xs text-ceniza/60">{detalle}</p>
     </div>
   )
 }
@@ -561,31 +1054,44 @@ function Segmentado({
   valor,
   opciones,
   onChange,
+  deshabilitado = false,
 }: {
   titulo: string
   valor: string
-  opciones: { valor: string; texto: string }[]
+  opciones: { valor: string; texto: string; etiqueta?: string }[]
   onChange: (v: string) => void
+  deshabilitado?: boolean
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className={etiqueta}>{titulo}</span>
-      <div className="flex flex-wrap rounded-3xl border border-cereza/70 bg-caoba/60 p-1">
-        {opciones.map((o) => (
-          <button
-            key={o.valor}
-            type="button"
-            aria-pressed={valor === o.valor}
-            onClick={() => onChange(o.valor)}
-            className={`rounded-full px-4 py-1.5 text-sm transition ${
-              valor === o.valor
-                ? "bg-cereza text-crema"
-                : "text-crema/50 hover:text-crema"
-            }`}
-          >
-            {o.texto}
-          </button>
-        ))}
+      <span className={etiqueta} id={`seg-${titulo}`}>
+        {titulo}
+      </span>
+      <div
+        role="group"
+        aria-labelledby={`seg-${titulo}`}
+        className="neu-hundido flex flex-wrap gap-1 rounded-3xl p-1"
+      >
+        {opciones.map((o) => {
+          const activo = valor === o.valor
+          return (
+            <button
+              key={o.valor}
+              type="button"
+              aria-pressed={activo}
+              aria-label={o.etiqueta}
+              disabled={deshabilitado}
+              onClick={() => onChange(o.valor)}
+              className={`rounded-full px-4 py-1.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                activo
+                  ? "neu-elevado font-medium text-salvia"
+                  : "text-ceniza/60 hover:text-ceniza"
+              }`}
+            >
+              {o.texto}
+            </button>
+          )
+        })}
       </div>
     </div>
   )

@@ -3,16 +3,14 @@
 /* next-themes pone la clase "dark" en <html>; hacemos que dark: la siga. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Paleta "Crimson Hues" para la mesa de debate. */
+/* Paleta calmada (salvia y pizarra) para la mesa de debate. */
 @theme inline {
-  --color-caoba: #250902;
-  --color-caoba-2: #38040e;
-  --color-cereza: #640d14;
-  --color-vino: #800e13;
-  --color-granate: #ad2831;
-  --color-crema: #f5e9dc;
-  --color-rosa: #d9a5a0;
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --color-carbon: #2f3e46; /* Charcoal Blue: fondo */
+  --color-pizarra: #354f52; /* Dark Slate Grey: superficies */
+  --color-abeto: #52796f; /* Deep Teal: bordes y burbujas */
+  --color-salvia: #84a98c; /* Muted Teal: acento */
+  --color-ceniza: #cad2c5; /* Ash Grey: texto y tarjeta del veredicto */
+  --font-serif: var(--font-titulo), ui-serif, Georgia, serif;
 }
 
 /* Grano sutil sobre el fondo, para que no parezca un plano digital. */
@@ -21,7 +19,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.03;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -44,4 +42,129 @@
   .aparecer {
     animation: none;
   }
+}
+
+/* Animación de la variante "liquid" de GlassCard (glasscn). */
+@keyframes liquid-drift {
+  0% {
+    background-position:
+      0% 0%,
+      100% 100%,
+      0% 0%;
+  }
+  50% {
+    background-position:
+      30% 20%,
+      70% 80%,
+      0% 0%;
+  }
+  100% {
+    background-position:
+      0% 0%,
+      100% 100%,
+      0% 0%;
+  }
+}
+
+/* --- Neumorfismo: superficies de tono próximo al fondo y sombras suaves ---
+   Luz desde arriba a la izquierda: sombra clara arriba-izquierda y oscura
+   abajo-derecha. Pulsado = las mismas sombras hacia dentro (inset). */
+.neu-elevado {
+  background: linear-gradient(145deg, #3a5659, #314a4d);
+  box-shadow:
+    -4px -4px 10px rgba(202, 210, 197, 0.07),
+    5px 5px 12px rgba(10, 18, 20, 0.45);
+  border: 1px solid rgba(202, 210, 197, 0.06);
+}
+.neu-hundido {
+  background: #304649;
+  box-shadow:
+    inset 4px 4px 9px rgba(10, 18, 20, 0.45),
+    inset -3px -3px 8px rgba(202, 210, 197, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.neu-boton {
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.1s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.neu-boton:not(:disabled):hover {
+  color: var(--color-ceniza);
+  background: linear-gradient(145deg, #3e5b5e, #344e51);
+}
+.neu-boton:not(:disabled):active,
+.neu-boton[aria-pressed="true"],
+.neu-boton[aria-checked="true"],
+input:checked + .neu-boton {
+  background: #2d4245;
+  color: var(--color-salvia);
+  box-shadow:
+    inset 4px 4px 9px rgba(10, 18, 20, 0.5),
+    inset -3px -3px 8px rgba(202, 210, 197, 0.06);
+}
+.neu-boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+/* Botón principal: salvia en relieve, con texto oscuro (contraste alto). */
+.neu-primario {
+  background: linear-gradient(145deg, #92b79a, #779a7f);
+  color: var(--color-carbon);
+  box-shadow:
+    -4px -4px 10px rgba(202, 210, 197, 0.1),
+    5px 5px 14px rgba(10, 18, 20, 0.5);
+}
+.neu-primario:not(:disabled):hover {
+  background: linear-gradient(145deg, #a2c5a9, #84a98c);
+  color: var(--color-carbon);
+}
+.neu-primario:not(:disabled):active {
+  background: #779a7f;
+  box-shadow:
+    inset 3px 3px 8px rgba(10, 18, 20, 0.4),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.15);
+}
+.neu-primario:disabled {
+  background: #4a5f5c;
+  color: rgba(202, 210, 197, 0.5);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Foco de teclado siempre visible dentro de la mesa de debate. */
+.mesa :focus-visible,
+.mesa input:focus-visible + .neu-boton {
+  outline: 2px solid var(--color-ceniza);
+  outline-offset: 3px;
+}
+.mesa textarea:focus-visible {
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Brillo especular de las tarjetas de cristal. */
+.brillo-cristal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.04) 28%,
+      rgba(255, 255, 255, 0) 55%
+    ),
+    radial-gradient(
+      90% 50% at 85% 110%,
+      rgba(132, 169, 140, 0.14) 0%,
+      rgba(132, 169, 140, 0) 70%
+    );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }

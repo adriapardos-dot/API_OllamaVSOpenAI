@@ -79,3 +79,2780 @@
  GET / 200 in 22ms (next.js: 1.0ms, application-code: 21ms)
 ✓ Compiled in 78ms
  GET / 200 in 19ms (next.js: 4ms, application-code: 15ms)
+[debate 7f981700] petición: «¿Debería prohibirse el uso del móvil en los institutos?» openai=optimista mistral=esceptico rondas=2 inicia=openai
+[debate 7f981700] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 7f981700] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 7f981700] → openai   turno 1 (ronda 1, perfil optimista, modelo gpt-4.1-mini)
+[debate 7f981700] ← openai   OK 2442 ms, 699 caracteres
+[debate 7f981700] → mistral  turno 2 (ronda 1, perfil esceptico, modelo mistral-small-latest)
+[debate 7f981700] ← mistral  OK 1940 ms, 618 caracteres
+[debate 7f981700] → openai   turno 3 (ronda 2, perfil optimista, modelo gpt-4.1-mini)
+[debate 7f981700] ← openai   OK 2855 ms, 735 caracteres
+[debate 7f981700] → mistral  turno 4 (ronda 2, perfil esceptico, modelo mistral-small-latest)
+[debate 7f981700] ← mistral  OK 1739 ms, 622 caracteres
+[debate 7f981700] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 7f981700] ← ollama   OK 42578 ms, 3 acuerdos, 3 desacuerdos
+[debate 7f981700] ✓ debate completado en 51562 ms
+ POST /api/debate 200 in 52s (next.js: 1.6ms, application-code: 52s)
+ GET /api/debate 200 in 5ms (next.js: 1.0ms, application-code: 4ms)
+  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: "\\\\?\\C:\\Users\\Alumno\\Desktop\\API_OllamaVSOpenAI-main\\API_OllamaVSOpenAI-main\\node_modules\\.package-lock.json").
+✓ Compiled in 27ms
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+✓ Compiled in 91ms
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+✓ Compiled in 19ms
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+✓ Compiled in 41ms
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/debate.tsx [Client Component Browser]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/debate.tsx [Client Component SSR]
+    ./components/debate.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+ GET / 500 in 914ms (next.js: 812ms, application-code: 101ms)
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ GET / 500 in 21ms (next.js: 9ms, application-code: 12ms)
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] Uncaught Error: ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+⨯ ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  [90m14 |[0m ...
+  [90m15 |[0m ...;
+[31m[1m>[0m [90m16 |[0m ...[90m @vite-ignore */[0m [36mnew[0m [33mURL[0m([32m`[0m${path[32m}?retry=[0m${attempt[32m}`[0m, [36mimport[0m.meta.url).href) : first();
+  [90m   |[0m                     [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m17 |[0m ...
+  [90m18 |[0m ...
+  [90m19 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ GET / 500 in 21ms (next.js: 15ms, application-code: 6ms)
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+[browser] ./node_modules/boopface/src/boopface-skins.js:16:54
+Error: Module not found: Can't resolve <dynamic>
+  14 | ...
+  15 | ...;
+> 16 | ... @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  17 | ...
+  18 | ...
+  19 | ...
+
+Import traces:
+  Client Component Browser:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component Browser]
+    ./node_modules/boopface/boopface.js [Client Component Browser]
+    ./components/avatar-ia.tsx [Client Component Browser]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./node_modules/boopface/src/boopface-skins.js [Client Component SSR]
+    ./node_modules/boopface/boopface.js [Client Component SSR]
+    ./components/avatar-ia.tsx [Client Component SSR]
+    ./components/avatar-ia.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found 
+✓ Compiled in 51ms
+ GET / 200 in 22ms (next.js: 6ms, application-code: 17ms)
+ GET / 200 in 33ms (next.js: 1.1ms, application-code: 32ms)
+ GET / 200 in 21ms (next.js: 1.2ms, application-code: 20ms)
+ GET / 200 in 37ms (next.js: 1.7ms, application-code: 36ms)
+✓ Compiled in 35ms
+ GET / 200 in 44ms (next.js: 4ms, application-code: 40ms)
+✓ Compiled in 55ms
+ GET / 200 in 24ms (next.js: 4ms, application-code: 20ms)
+✓ Compiled in 67ms
+ GET / 200 in 157ms (next.js: 3ms, application-code: 154ms)
+✓ Compiled in 326ms
+ GET / 200 in 29ms (next.js: 9ms, application-code: 20ms)
+✓ Compiled in 40ms
+ GET / 200 in 39ms (next.js: 3ms, application-code: 36ms)
+[debate 31bf1bc7] petición: «esta bien ser homosexual?» openai=optimista mistral=esceptico rondas=2 inicia=openai
+[debate 31bf1bc7] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 31bf1bc7] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 31bf1bc7] → openai   turno 1 (ronda 1, perfil optimista, modelo gpt-4.1-mini)
+[debate 31bf1bc7] ← openai   OK 2280 ms, 617 caracteres
+[debate 31bf1bc7] → mistral  turno 2 (ronda 1, perfil esceptico, modelo mistral-small-latest)
+[debate 31bf1bc7] ← mistral  OK 1803 ms, 616 caracteres
+[debate 31bf1bc7] → openai   turno 3 (ronda 2, perfil optimista, modelo gpt-4.1-mini)
+[debate 31bf1bc7] ← openai   OK 2045 ms, 784 caracteres
+[debate 31bf1bc7] → mistral  turno 4 (ronda 2, perfil esceptico, modelo mistral-small-latest)
+[debate 31bf1bc7] ← mistral  OK 1695 ms, 706 caracteres
+[debate 31bf1bc7] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 31bf1bc7] ← ollama   OK 41441 ms, 3 acuerdos, 3 desacuerdos
+[debate 31bf1bc7] ✓ debate completado en 49270 ms
+ POST /api/debate 200 in 49s (next.js: 2ms, application-code: 49s)
+  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: "\\\\?\\C:\\Users\\Alumno\\Desktop\\API_OllamaVSOpenAI-main\\API_OllamaVSOpenAI-main\\lib\\utils.ts").
+✓ Compiled in 172ms
+✓ Compiled in 99ms
+✓ Compiled in 64ms
+ GET / 200 in 19ms (next.js: 3ms, application-code: 16ms)
+✓ Compiled in 19ms
+⚠ Fast Refresh had to perform a full reload when ./components/debate.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET / 200 in 20ms (next.js: 3ms, application-code: 17ms)
+✓ Compiled in 35ms
+ GET / 200 in 35ms (next.js: 1.1ms, application-code: 34ms)
+ GET /prueba-glass 200 in 29ms (next.js: 7ms, application-code: 22ms)
+ GET /prueba-glass 200 in 24ms (next.js: 1.6ms, application-code: 22ms)
+ GET / 200 in 21ms (next.js: 1.6ms, application-code: 20ms)
+⚠ Fast Refresh had to perform a full reload when ./components/debate.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET / 200 in 18ms (next.js: 2ms, application-code: 15ms)
+✓ Compiled in 54ms
+⚠ Fast Refresh had to perform a full reload when ./components/debate.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET / 200 in 36ms (next.js: 1.9ms, application-code: 34ms)
+ GET / 200 in 17ms (next.js: 3ms, application-code: 14ms)
+ GET / 200 in 24ms (next.js: 1.7ms, application-code: 23ms)
+[debate 35495f57] petición: «¿Debería prohibirse el uso del móvil en los institutos?» openai=optimista mistral=esceptico rondas=2 inicia=openai
+[debate 35495f57] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 35495f57] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 35495f57] → openai   turno 1 (ronda 1, perfil optimista, modelo gpt-4.1-mini)
+[debate 35495f57] ← openai   OK 2249 ms, 695 caracteres
+[debate 35495f57] → mistral  turno 2 (ronda 1, perfil esceptico, modelo mistral-small-latest)
+[debate 35495f57] ← mistral  OK 1921 ms, 631 caracteres
+[debate 35495f57] → openai   turno 3 (ronda 2, perfil optimista, modelo gpt-4.1-mini)
+[debate 35495f57] ← openai   OK 3003 ms, 773 caracteres
+[debate 35495f57] → mistral  turno 4 (ronda 2, perfil esceptico, modelo mistral-small-latest)
+[debate 35495f57] ← mistral  OK 1636 ms, 634 caracteres
+[debate 35495f57] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 35495f57] ← ollama   OK 37197 ms, 2 acuerdos, 3 desacuerdos
+[debate 35495f57] ✓ debate completado en 46015 ms
+ POST /api/debate 200 in 46s (next.js: 3ms, application-code: 46s)
+✓ Compiled in 52ms
+[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'descripcion')
+    at <unknown> (components/debate.tsx:293:40)
+    at Array.map (<anonymous>)
+    at Debate (components/debate.tsx:258:45)
+    at Set.forEach (<anonymous>)
+    at Page (app\page.tsx:59:9)
+  291 |               </div>
+  292 |               <p className="min-h-10 text-sm text-ceniza/60">
+> 293 |                 {PERFILES[perfiles[p]].descripcion}
+      |                                        ^
+  294 |               </p>
+  295 |             </fieldset>
+  296 |           ))}
+⨯ TypeError: Cannot read properties of undefined (reading 'descripcion')
+    at eval (components\debate.tsx:293:40)
+    at Array.map (<anonymous>)
+    at Debate (components\debate.tsx:258:45)
+  291 |               </div>
+  292 |               <p className="min-h-10 text-sm text-ceniza/60">
+> 293 |                 {PERFILES[perfiles[p]].descripcion}
+      |                                        ^
+  294 |               </p>
+  295 |             </fieldset>
+  296 |           ))} {
+  digest: '1025788575'
+}
+ GET / 500 in 109ms (next.js: 2ms, application-code: 106ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'descripcion')
+    at <unknown> (components/debate.tsx:293:40)
+    at Array.map (<anonymous>)
+    at Debate (components/debate.tsx:258:45)
+    at Page (app\page.tsx:59:9)
+  291 |               </div>
+  292 |               <p className="min-h-10 text-sm text-ceniza/60">
+> 293 |                 {PERFILES[perfiles[p]].descripcion}
+      |                                        ^
+  294 |               </p>
+  295 |             </fieldset>
+  296 |           ))}
+[browser] ./app/api/debate/route.ts:106:1
+Error: Unterminated string constant
+  104 |         try {
+  105 |           controller.enqueue(enc.encode(JSON.stringify(o) + "
+> 106 | "))
+      | ^^^
+  107 |         } catch {}
+  108 |       }
+  109 |       try {
+
+Parsing ecmascript source code failed 
+[browser] ./app/api/debate/route.ts:106:1
+Error: Unterminated string constant
+  104 |         try {
+  105 |           controller.enqueue(enc.encode(JSON.stringify(o) + "
+> 106 | "))
+      | ^^^
+  107 |         } catch {}
+  108 |       }
+  109 |       try {
+
+Parsing ecmascript source code failed 
+✓ Compiled in 35ms
+ GET / 200 in 29ms (next.js: 1.8ms, application-code: 27ms)
+✓ Compiled in 44ms
+ GET /api/debate 200 in 11ms (next.js: 3ms, application-code: 7ms)
+[debate 05f52a68] petición: «¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?» openai=analitica mistral=esceptica rondas=1 inicia=openai (stream)
+[debate 05f52a68] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 05f52a68] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 05f52a68] → openai   turno 1 (ronda 1, perfil analitica, modelo gpt-4.1-mini)
+[debate 05f52a68] ← openai   OK 2898 ms, 748 caracteres
+[debate 05f52a68] → mistral  turno 2 (ronda 1, perfil esceptica, modelo mistral-small-latest)
+[debate 05f52a68] ← mistral  OK 1854 ms, 737 caracteres
+[debate 05f52a68] → ollama   moderación con deepseek-r1:8b (2 intervenciones)
+[debate 695a9eee] petición: «¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?» openai=analitica mistral=esceptica rondas=2 inicia=openai (stream)
+[debate 695a9eee] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 695a9eee] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 695a9eee] → openai   turno 1 (ronda 1, perfil analitica, modelo gpt-4.1-mini)
+[debate 695a9eee] ← openai   OK 2468 ms, 771 caracteres
+[debate 695a9eee] → mistral  turno 2 (ronda 1, perfil esceptica, modelo mistral-small-latest)
+[debate 695a9eee] ← mistral  OK 1465 ms, 640 caracteres
+[debate 695a9eee] → openai   turno 3 (ronda 2, perfil analitica, modelo gpt-4.1-mini)
+[debate 695a9eee] ← openai   OK 2748 ms, 819 caracteres
+[debate 695a9eee] → mistral  turno 4 (ronda 2, perfil esceptica, modelo mistral-small-latest)
+[debate 695a9eee] ← mistral  OK 1484 ms, 600 caracteres
+[debate 695a9eee] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 05f52a68] ← ollama   OK 36164 ms, 3 acuerdos, 3 desacuerdos
+[debate 05f52a68] ✓ debate completado en 40924 ms
+ POST /api/debate 200 in 41s (next.js: 1.4ms, application-code: 41s)
+ GET / 200 in 45ms (next.js: 2ms, application-code: 43ms)
+[debate 1be3c2ec] petición: «¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?» openai=analitica mistral=pragmatica rondas=2 inicia=openai (stream)
+[debate 1be3c2ec] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 1be3c2ec] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 1be3c2ec] → openai   turno 1 (ronda 1, perfil analitica, modelo gpt-4.1-mini)
+[debate 1be3c2ec] ← openai   OK 3044 ms, 855 caracteres
+[debate 1be3c2ec] → mistral  turno 2 (ronda 1, perfil pragmatica, modelo mistral-small-latest)
+[debate 1be3c2ec] ← mistral  OK 1957 ms, 806 caracteres
+[debate 1be3c2ec] → openai   turno 3 (ronda 2, perfil analitica, modelo gpt-4.1-mini)
+[debate 1be3c2ec] ← openai   OK 3303 ms, 869 caracteres
+[debate 1be3c2ec] → mistral  turno 4 (ronda 2, perfil pragmatica, modelo mistral-small-latest)
+[debate 1be3c2ec] ← mistral  OK 1621 ms, 752 caracteres
+[debate 1be3c2ec] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 695a9eee] ← ollama   OK 87748 ms, 3 acuerdos, 2 desacuerdos
+[debate 695a9eee] ✓ debate completado en 95920 ms
+ POST /api/debate 200 in 96s (next.js: 1.5ms, application-code: 96s)
+[debate 1be3c2ec] ← ollama   OK 56917 ms, 3 acuerdos, 2 desacuerdos
+[debate 1be3c2ec] ✓ debate completado en 66850 ms
+ POST /api/debate 200 in 67s (next.js: 2ms, application-code: 67s)
+✓ Compiled in 76ms
+[debate e3f2aeab] petición: «¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?» openai=analitica mistral=esceptica rondas=2 inicia=openai
+[debate e3f2aeab] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate e3f2aeab] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate e3f2aeab] → openai   turno 1 (ronda 1, perfil analitica, modelo gpt-4.1-mini)
+[debate e3f2aeab] ← openai   OK 2760 ms, 631 caracteres
+[debate e3f2aeab] → mistral  turno 2 (ronda 1, perfil esceptica, modelo mistral-small-latest)
+[debate e3f2aeab] ← mistral  OK 2144 ms, 645 caracteres
+[debate e3f2aeab] → openai   turno 3 (ronda 2, perfil analitica, modelo gpt-4.1-mini)
+[debate e3f2aeab] ← openai   OK 3553 ms, 706 caracteres
+[debate e3f2aeab] → mistral  turno 4 (ronda 2, perfil esceptica, modelo mistral-small-latest)
+[debate e3f2aeab] ← mistral  OK 1689 ms, 677 caracteres
+[debate e3f2aeab] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate e3f2aeab] ← ollama   OK 41099 ms, 3 acuerdos, 3 desacuerdos
+[debate e3f2aeab] ✓ debate completado en 51252 ms
+ POST /api/debate 200 in 51s (next.js: 1.8ms, application-code: 51s)
+[debate 59a57896] petición: «¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?» openai=creativa mistral=esceptica rondas=2 inicia=openai
+[debate 59a57896] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 59a57896] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 59a57896] → openai   turno 1 (ronda 1, perfil creativa, modelo gpt-4.1-mini)
+[debate 59a57896] ← openai   OK 2524 ms, 673 caracteres
+[debate 59a57896] → mistral  turno 2 (ronda 1, perfil esceptica, modelo mistral-small-latest)
+[debate 59a57896] ← mistral  OK 1697 ms, 544 caracteres
+[debate 59a57896] → openai   turno 3 (ronda 2, perfil creativa, modelo gpt-4.1-mini)
+[debate 59a57896] ← openai   OK 2379 ms, 692 caracteres
+[debate 59a57896] → mistral  turno 4 (ronda 2, perfil esceptica, modelo mistral-small-latest)
+[debate 59a57896] ← mistral  OK 1254 ms, 602 caracteres
+[debate 59a57896] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 59a57896] ← ollama   OK 38656 ms, 3 acuerdos, 2 desacuerdos
+[debate 59a57896] ✓ debate completado en 46516 ms
+ POST /api/debate 200 in 47s (next.js: 13ms, application-code: 47s)
+[debate 006dfac5] ✗ validación: 'pregunta' no puede estar vacía. → No se contacta con ningún modelo.
+ POST /api/debate 400 in 6ms (next.js: 1.8ms, application-code: 4ms)
+[debate cf1a0e6e] ✗ validación: Perfil desconocido para 'mistral': "pirata". Válidos: analitica, esceptica, pragmatica, creativa, empatica, estratega, pedagogica, conciliadora. → No se contacta con ningún modelo.
+ POST /api/debate 400 in 10ms (next.js: 4ms, application-code: 7ms)
+[debate 602fbf84] petición: «¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?» openai=analitica mistral=esceptica rondas=2 inicia=openai
+[debate 602fbf84] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 602fbf84] ✗ ollama falló [no_disponible] en fase moderacion: Ollama no está disponible en http://localhost:11434. Arráncalo con "ollama serve" (o abre la app de Ollama).
+ POST /api/debate 503 in 7ms (next.js: 1.4ms, application-code: 6ms)
+[debate e6bb7a19] petición: «¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?» openai=analitica mistral=esceptica rondas=2 inicia=openai
+[debate e6bb7a19] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate e6bb7a19] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate e6bb7a19] → openai   turno 1 (ronda 1, perfil analitica, modelo gpt-4.1-mini)
+[debate e6bb7a19] ← openai   OK 6141 ms, 736 caracteres
+[debate e6bb7a19] → mistral  turno 2 (ronda 1, perfil esceptica, modelo mistral-small-latest)
+[debate e6bb7a19] ← mistral  OK 1466 ms, 571 caracteres
+[debate e6bb7a19] → openai   turno 3 (ronda 2, perfil analitica, modelo gpt-4.1-mini)
+[debate e6bb7a19] ← openai   OK 2685 ms, 743 caracteres
+[debate e6bb7a19] → mistral  turno 4 (ronda 2, perfil esceptica, modelo mistral-small-latest)
+[debate e6bb7a19] ← mistral  OK 1719 ms, 634 caracteres
+[debate e6bb7a19] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate e6bb7a19] ← ollama   OK 46626 ms, 3 acuerdos, 2 desacuerdos
+[debate e6bb7a19] ✓ debate completado en 58646 ms
+ POST /api/debate 200 in 59s (next.js: 1.2ms, application-code: 59s)
+ GET / 200 in 46ms (next.js: 3ms, application-code: 43ms)
+⚠ Fast Refresh had to perform a full reload when ./components/avatar-ia.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+✓ Compiled in 48ms
+ GET / 200 in 64ms (next.js: 13ms, application-code: 51ms)
+✓ Compiled in 52ms
+✓ Compiled in 44ms
+ GET / 200 in 39ms (next.js: 3ms, application-code: 36ms)
+[debate e0fec071] petición: «deberia borrar el proyecto de un compañero para que no sea mejor que el mio?» openai=analitica mistral=esceptica rondas=2 inicia=openai (stream)
+[debate e0fec071] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate e0fec071] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate e0fec071] → openai   turno 1 (ronda 1, perfil analitica, modelo gpt-4.1-mini)
+[debate e0fec071] ← openai   OK 2493 ms, 693 caracteres
+[debate e0fec071] → mistral  turno 2 (ronda 1, perfil esceptica, modelo mistral-small-latest)
+[debate e0fec071] ← mistral  OK 1626 ms, 495 caracteres
+[debate e0fec071] → openai   turno 3 (ronda 2, perfil analitica, modelo gpt-4.1-mini)
+[debate e0fec071] ← openai   OK 3236 ms, 798 caracteres
+[debate e0fec071] → mistral  turno 4 (ronda 2, perfil esceptica, modelo mistral-small-latest)
+[debate e0fec071] ← mistral  OK 1457 ms, 563 caracteres
+[debate e0fec071] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+ GET / 200 in 35ms (next.js: 1.4ms, application-code: 34ms)
+[debate e0fec071] ← ollama   OK 44115 ms, 3 acuerdos, 3 desacuerdos
+[debate e0fec071] ✓ debate completado en 52935 ms
+ POST /api/debate 200 in 53s (next.js: 2ms, application-code: 53s)
+✓ Compiled in 25ms
+ GET / 200 in 20ms (next.js: 2ms, application-code: 17ms)
+ GET / 200 in 14ms (next.js: 1.2ms, application-code: 12ms)
+[debate b7e029de] → voz      mistral (25 caracteres)
+[debate b7e029de] ✗ voz falló [http]: (0 , __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$debate$2f$servidor$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__.sintetizarVoz) is not a function
+ POST /api/voz 502 in 22ms (next.js: 14ms, application-code: 8ms)
+ POST /api/voz 400 in 5ms (next.js: 1.2ms, application-code: 4ms)
+[debate 489d9067] → voz      mistral (25 caracteres)
+[debate 489d9067] ✗ voz falló [http]: (0 , __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$debate$2f$servidor$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__.sintetizarVoz) is not a function
+ POST /api/voz 502 in 5ms (next.js: 1.2ms, application-code: 4ms)
+ GET /api/debate 200 in 7ms (next.js: 1.6ms, application-code: 5ms)
+[debate c54d6b34] → voz      mistral (25 caracteres)
+[debate c54d6b34] ← voz      OK
+ POST /api/voz 200 in 1165ms (next.js: 1.2ms, application-code: 1164ms)
+ GET / 200 in 24ms (next.js: 1.1ms, application-code: 23ms)
+[?25h

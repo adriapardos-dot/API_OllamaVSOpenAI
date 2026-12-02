@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Newsreader } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -8,11 +8,10 @@ const fontSans = Geist({
   variable: "--font-sans",
 })
 
-const fontSerif = Cormorant_Garamond({
+const fontSerif = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-titulo",
 })
 
 const fontMono = Geist_Mono({

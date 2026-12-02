@@ -40,3 +40,6 @@ next-env.d.ts
 
 # plantilla de variables (sin secretos)
 !.env.example
+
+# BoopFace copiado desde node_modules en postinstall
+/public/vendor/

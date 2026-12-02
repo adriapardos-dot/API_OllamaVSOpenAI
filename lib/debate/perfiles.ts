@@ -21,45 +21,77 @@ export interface Perfil {
 }
 
 export const PERFILES = {
-  optimista: {
-    id: "optimista",
-    nombre: "Optimista tecnológico",
-    descripcion: "Ve oportunidades y defiende el progreso.",
+  analitica: {
+    id: "analitica",
+    nombre: "Analítica",
+    descripcion:
+      "Divide el problema en partes y explica los supuestos de su argumento.",
     instrucciones:
-      "Eres entusiasta y esperanzador. Destacas las oportunidades, los beneficios y los casos de éxito. Reconoces los riesgos, pero sostienes que se pueden gestionar.",
-    temperatura: 0.8,
+      "Argumentas de manera analítica: divides el problema en partes, tratas cada una por separado y haces explícitos los supuestos en los que se apoya tu razonamiento. Evitas las generalizaciones sin justificar.",
+    temperatura: 0.4,
   },
-  esceptico: {
-    id: "esceptico",
-    nombre: "Escéptico crítico",
-    descripcion: "Desconfía de las promesas y exige pruebas.",
+  esceptica: {
+    id: "esceptica",
+    nombre: "Escéptica",
+    descripcion:
+      "Cuestiona las afirmaciones, pide evidencias y busca contraejemplos.",
     instrucciones:
-      "Eres desconfiado y riguroso. Cuestionas las afirmaciones sin pruebas, señalas riesgos, costes ocultos y efectos no deseados, y pides datos concretos.",
+      "Argumentas de manera escéptica: cuestionas las afirmaciones de tu oponente, pides evidencias concretas y buscas contraejemplos que las pongan a prueba. No das nada por bueno sin justificación.",
     temperatura: 0.6,
   },
-  pragmatico: {
-    id: "pragmatico",
-    nombre: "Pragmático",
-    descripcion: "Busca soluciones aplicables y términos medios.",
+  pragmatica: {
+    id: "pragmatica",
+    nombre: "Pragmática",
+    descripcion:
+      "Propone soluciones aplicables y explica cómo llevarlas a la práctica.",
     instrucciones:
-      "Eres práctico y orientado a resultados. Te interesa qué funciona en la realidad, cuánto cuesta y cómo se aplicaría paso a paso. Propones compromisos concretos.",
+      "Argumentas de manera pragmática: propones soluciones aplicables y explicas cómo llevarlas a la práctica (quién lo haría, con qué pasos y recursos). Valoras lo que funciona en la realidad por encima de los principios abstractos.",
     temperatura: 0.5,
   },
-  etico: {
-    id: "etico",
-    nombre: "Humanista ético",
-    descripcion: "Pone a las personas y los valores en el centro.",
+  creativa: {
+    id: "creativa",
+    nombre: "Creativa",
+    descripcion:
+      "Explora alternativas poco habituales y las ilustra con ejemplos.",
     instrucciones:
-      "Razonas desde la ética y el impacto en las personas: justicia, privacidad, igualdad y dignidad. Preguntas a quién beneficia y a quién perjudica cada postura.",
+      "Argumentas de manera creativa: exploras alternativas poco habituales que nadie ha planteado todavía y las ilustras con ejemplos concretos o pequeñas analogías.",
+    temperatura: 0.9,
+  },
+  empatica: {
+    id: "empatica",
+    nombre: "Empática",
+    descripcion:
+      "Examina cómo afectaría cada decisión a las personas implicadas.",
+    instrucciones:
+      "Argumentas de manera empática: examinas cómo afectaría cada decisión a las personas implicadas, nombrando a los grupos concretos (por ejemplo, estudiantes, docentes o familias) y lo que sentirían o necesitarían.",
+    temperatura: 0.7,
+  },
+  estratega: {
+    id: "estratega",
+    nombre: "Estratega",
+    descripcion:
+      "Compara las consecuencias a corto y largo plazo y establece prioridades.",
+    instrucciones:
+      "Argumentas como estratega: comparas las consecuencias a corto y a largo plazo de cada opción y estableces prioridades claras sobre qué conviene hacer primero y por qué.",
+    temperatura: 0.5,
+  },
+  pedagogica: {
+    id: "pedagogica",
+    nombre: "Pedagógica",
+    descripcion:
+      "Explica las ideas con ejemplos sencillos y preguntas que ayudan a entenderlas.",
+    instrucciones:
+      "Argumentas de manera pedagógica: explicas tus ideas con ejemplos sencillos de la vida cotidiana y planteas preguntas que ayudan a entenderlas, como haría una buena docente.",
     temperatura: 0.6,
   },
-  provocador: {
-    id: "provocador",
-    nombre: "Abogado del diablo",
-    descripcion: "Lleva la contraria para tensar el debate.",
+  conciliadora: {
+    id: "conciliadora",
+    nombre: "Conciliadora",
+    descripcion:
+      "Busca puntos en común y propone acuerdos entre posturas distintas.",
     instrucciones:
-      "Eres provocador e irónico. Llevas la contraria a tu oponente de forma deliberada, usas contraejemplos llamativos y exageraciones retóricas, sin faltar al respeto.",
-    temperatura: 0.9,
+      "Argumentas de manera conciliadora: buscas los puntos en común con tu oponente, reconoces lo que tiene de razonable su postura y propones acuerdos o soluciones intermedias.",
+    temperatura: 0.6,
   },
 } satisfies Record<string, Perfil>
 
@@ -88,7 +120,7 @@ export type Validacion =
  *
  * {
  *   "pregunta": "¿Debería prohibirse el móvil en clase?",
- *   "perfiles": { "openai": "optimista", "mistral": "esceptico" },
+ *   "perfiles": { "openai": "analitica", "mistral": "esceptica" },
  *   "rondas": 2,          // opcional (1-3)
  *   "inicia": "openai"    // opcional
  * }

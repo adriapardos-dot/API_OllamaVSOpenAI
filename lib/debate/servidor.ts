@@ -486,10 +486,15 @@ export interface ResultadoDebate {
   duracion_ms: number
 }
 
+/** Eventos que se envían en streaming (POST /api/debate con "stream": true). */
+export type EventoDebate =
+  { tipo: "turno"; turno: Turno } | { tipo: "moderando"; modelo: string }
+
 export async function ejecutarDebate(
   cfg: ConfigDebate,
   id: string,
-  externa?: AbortSignal
+  externa?: AbortSignal,
+  onEvento?: (e: EventoDebate) => void
 ): Promise<ResultadoDebate> {
   const inicio = Date.now()
   const turnos: Turno[] = []
@@ -519,7 +524,7 @@ export async function ejecutarDebate(
         id,
         `← ${participante.padEnd(8)} OK ${dur} ms, ${r.texto.length} caracteres`
       )
-      turnos.push({
+      const turno: Turno = {
         orden: turnos.length + 1,
         ronda,
         participante,
@@ -529,11 +534,14 @@ export async function ejecutarDebate(
         perfil_nombre: PERFILES[perfil].nombre,
         texto: r.texto,
         duracion_ms: dur,
-      })
+      }
+      turnos.push(turno)
+      onEvento?.({ tipo: "turno", turno })
     }
 
     fase = "moderacion"
     parte = "ollama"
+    onEvento?.({ tipo: "moderando", modelo: ollamaModelo() })
     const t0 = Date.now()
     log(
       id,
@@ -579,5 +587,76 @@ export async function ejecutarDebate(
     f.turnos = turnos
     log(id, `✗ ${f.parte} falló [${f.tipo}] en fase ${f.fase}: ${f.message}`)
     throw f
+  }
+}
+
+// --- Voz (texto a voz con OpenAI) --------------------------------------------
+
+export type QuienVoz = Participante | "moderadora"
+
+/** Voz de cada IA (gpt-4o-mini-tts). Se pueden cambiar en .env.local. */
+const VOCES: Record<QuienVoz, () => string> = {
+  openai: () => process.env.VOZ_OPENAI || "sage",
+  mistral: () => process.env.VOZ_MISTRAL || "ash",
+  moderadora: () => process.env.VOZ_MODERADORA || "coral",
+}
+
+/** Tono de voz según la personalidad. */
+const TONO: Record<PerfilId, string> = {
+  analitica: "sereno, ordenado y metódico, marcando cada parte del argumento",
+  esceptica: "escéptico e incisivo, con un punto de ironía al cuestionar",
+  pragmatica: "directo, resolutivo y práctico",
+  creativa: "entusiasta, vivo y juguetón",
+  empatica: "cálido, cercano y comprensivo",
+  estratega: "pausado, reflexivo y seguro",
+  pedagogica: "claro, amable y paciente, como una buena profesora",
+  conciliadora: "suave, tranquilo y conciliador",
+}
+
+export const MAX_TEXTO_VOZ = 4000
+
+/** Convierte un texto en audio MP3 con la API de OpenAI (la clave no sale del servidor). */
+export async function sintetizarVoz(
+  texto: string,
+  quien: QuienVoz,
+  perfil: PerfilId | undefined,
+  externa?: AbortSignal
+) {
+  const clave = process.env.OPENAI_API_KEY
+  if (!clave) {
+    throw new FalloIntegracion(
+      "openai",
+      "configuracion",
+      "Falta OPENAI_API_KEY en el entorno del servidor (necesaria para la voz)."
+    )
+  }
+  const tono =
+    quien === "moderadora"
+      ? "neutral, sereno y claro, como una presentadora que resume un debate"
+      : perfil
+        ? TONO[perfil]
+        : "natural"
+  const timeout = timeoutProveedor()
+  const { t, signal } = senal(timeout, externa)
+  try {
+    const res = await fetch(`${PROVEEDORES.openai.url()}/audio/speech`, {
+      method: "POST",
+      signal,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${clave}`,
+      },
+      body: JSON.stringify({
+        model: process.env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts",
+        voice: VOCES[quien](),
+        input: texto,
+        instructions: `Habla en español de España, con naturalidad. Tono ${tono}.`,
+        response_format: "mp3",
+      }),
+    })
+    if (!res.ok || !res.body) throw await falloHttp("openai", res)
+    return res
+  } catch (e) {
+    throw clasificar("openai", e, t, timeout, externa)
   }
 }

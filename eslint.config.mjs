@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // BoopFace copiado desde node_modules (código de terceros).
+    "public/vendor/**",
   ]),
 ]);
 

@@ -26,14 +26,26 @@ se configuran en _Project → Settings → Environment Variables_.
 
 ```jsonc
 {
-  "pregunta": "¿Debería prohibirse el móvil en los institutos?",
-  "perfiles": { "openai": "optimista", "mistral": "esceptico" },
+  "pregunta": "¿Debería prohibirse el uso de IA en las pruebas prácticas de programación?",
+  "perfiles": { "openai": "analitica", "mistral": "esceptica" },
   "rondas": 2, // opcional, 1-3 (cada ronda = una intervención de cada uno)
   "inicia": "openai", // opcional
+  "stream": false, // opcional: true → las intervenciones llegan una a una (NDJSON)
 }
 ```
 
-Perfiles: `optimista`, `esceptico`, `pragmatico`, `etico`, `provocador` (`GET /api/debate` los lista).
+Personalidades (`GET /api/debate` las lista; se definen en [lib/debate/perfiles.ts](lib/debate/perfiles.ts)):
+
+| id             | Personalidad | Cómo argumenta                                                                 |
+| -------------- | ------------ | ------------------------------------------------------------------------------ |
+| `analitica`    | Analítica    | Divide el problema en partes y explica los supuestos de su argumento.          |
+| `esceptica`    | Escéptica    | Cuestiona las afirmaciones, pide evidencias y busca contraejemplos.            |
+| `pragmatica`   | Pragmática   | Propone soluciones aplicables y explica cómo llevarlas a la práctica.          |
+| `creativa`     | Creativa     | Explora alternativas poco habituales y las ilustra con ejemplos.               |
+| `empatica`     | Empática     | Examina cómo afectaría cada decisión a las personas implicadas.                |
+| `estratega`    | Estratega    | Compara las consecuencias a corto y largo plazo y establece prioridades.       |
+| `pedagogica`   | Pedagógica   | Explica las ideas con ejemplos sencillos y preguntas que ayudan a entenderlas. |
+| `conciliadora` | Conciliadora | Busca puntos en común y propone acuerdos entre posturas distintas.             |
 
 Lo que hace el servidor, en orden:
 
@@ -55,8 +67,8 @@ Lo que hace el servidor, en orden:
   "id": "c0319593",
   "pregunta": "...",
   "perfiles": {
-    "openai": { "id": "optimista", "nombre": "Optimista tecnológico" },
-    "mistral": { "id": "esceptico", "nombre": "Escéptico crítico" },
+    "openai": { "id": "analitica", "nombre": "Analítica" },
+    "mistral": { "id": "esceptica", "nombre": "Escéptica" },
   },
   "turnos": [
     {
@@ -65,8 +77,8 @@ Lo que hace el servidor, en orden:
       "participante": "openai",
       "proveedor": "OpenAI",
       "modelo": "gpt-4.1-mini",
-      "perfil": "optimista",
-      "perfil_nombre": "Optimista tecnológico",
+      "perfil": "analitica",
+      "perfil_nombre": "Analítica",
       "texto": "...",
       "duracion_ms": 3255,
     },
@@ -84,6 +96,20 @@ Lo que hace el servidor, en orden:
   "duracion_ms": 52000,
 }
 ```
+
+### Modo streaming (`"stream": true`)
+
+Lo usa la interfaz para mostrar cada intervención en cuanto se genera, mientras DeepSeek prepara la
+conclusión. La respuesta es NDJSON (un objeto JSON por línea):
+
+```
+{"tipo":"turno","turno":{...}}               ← una línea por intervención
+{"tipo":"moderando","modelo":"deepseek-r1:8b"}
+{"tipo":"fin","resultado":{...}}             ← el mismo JSON que sin stream
+{"tipo":"error","status":503,"error":{...},"turnos":[...]}   ← si algo falla
+```
+
+La validación se hace antes de abrir el stream: una entrada inválida sigue devolviendo `400`.
 
 ### Errores controlados
 
@@ -123,12 +149,12 @@ mensajes de error pasan por `ocultarSecretos()`, que elimina cualquier clave.
 Cada petición tiene un `id`, y la consola de `npm run dev` muestra las tres llamadas sin credenciales:
 
 ```
-[debate c0319593] petición: «¿Debería prohibirse el móvil...» openai=optimista mistral=esceptico rondas=1 inicia=openai
+[debate c0319593] petición: «¿Debería prohibirse el uso de IA...» openai=analitica mistral=esceptica rondas=1 inicia=openai
 [debate c0319593] → ollama   GET /api/tags (comprobación previa de la moderadora)
 [debate c0319593] ← ollama   OK, modelo deepseek-r1:8b disponible
-[debate c0319593] → openai   turno 1 (ronda 1, perfil optimista, modelo gpt-4.1-mini)
+[debate c0319593] → openai   turno 1 (ronda 1, perfil analitica, modelo gpt-4.1-mini)
 [debate c0319593] ← openai   OK 3255 ms, 652 caracteres
-[debate c0319593] → mistral  turno 2 (ronda 1, perfil esceptico, modelo mistral-small-latest)
+[debate c0319593] → mistral  turno 2 (ronda 1, perfil esceptica, modelo mistral-small-latest)
 [debate c0319593] ← mistral  OK 1504 ms, 631 caracteres
 [debate c0319593] → ollama   moderación con deepseek-r1:8b (2 intervenciones)
 [debate c0319593] ← ollama   OK … ms, 2 acuerdos, 2 desacuerdos
@@ -144,7 +170,7 @@ respetan las tildes y la «¿» en Windows). En PowerShell usa `curl.exe`, no el
 # 1. Debate completo (deja visible la consola de npm run dev para el registro)
 curl.exe -s -X POST http://localhost:3000/api/debate -H "Content-Type: application/json" --data-binary "@pruebas/debate.json" -o pruebas/salida-debate.json
 
-# 2. Personalidades: misma pregunta, solo cambia el perfil de OpenAI (optimista → provocador)
+# 2. Personalidades: misma pregunta, solo cambia el perfil de OpenAI (analitica → creativa)
 curl.exe -s -X POST http://localhost:3000/api/debate -H "Content-Type: application/json" --data-binary "@pruebas/debate-perfil-cambiado.json" -o pruebas/salida-perfil-cambiado.json
 
 # 3. Entrada inválida (400; en la consola: "No se contacta con ningún modelo")
@@ -157,13 +183,58 @@ curl.exe -s -w "\nHTTP %{http_code}\n" -X POST http://localhost:3000/api/debate 
 #    Vuelve a abrir Ollama (o "ollama serve") y repite la prueba 1: el debate se completa.
 ```
 
-**Cómo llega el perfil al modelo** (prueba 2): el body trae `perfiles.openai = "provocador"` →
-`validarConfig` comprueba que existe en `PERFILES` → `systemParticipante("openai", "provocador")`
-construye el mensaje `system` con el nombre y las instrucciones del perfil ("Eres provocador e
-irónico. Llevas la contraria…") y se usa la temperatura del perfil (0.9 en lugar de 0.8). Ese
-mensaje va el primero en la llamada a `https://api.openai.com/v1/chat/completions`. El perfil de
-Mistral no cambia, así que la diferencia de tono en OpenAI (y en cómo le responde Mistral) se debe a
-ese perfil. Compara el `texto` del turno 1 en `salida-debate.json` y `salida-perfil-cambiado.json`.
+**Cómo llega el perfil al modelo** (prueba 2): la interfaz (o el body) envía el identificador
+`perfiles.openai = "creativa"` → `validarConfig` comprueba que existe en `PERFILES` →
+`systemParticipante("openai", "creativa")` construye el mensaje `system` con el nombre y las
+instrucciones del perfil ("Argumentas de manera creativa: exploras alternativas poco habituales… y
+las ilustras con ejemplos concretos o pequeñas analogías") y se usa la temperatura del perfil (0.9 en
+lugar de 0.4). Ese mensaje va el primero en la llamada a `https://api.openai.com/v1/chat/completions`.
+El perfil de Mistral no cambia, así que la diferencia se debe a ese perfil.
+
+Diferencia concreta (turno 1 de OpenAI en `salida-debate.json` y `salida-perfil-cambiado.json`):
+
+- **Analítica**: _"…primero debemos distinguir entre el objetivo de la prueba y las capacidades de la
+  IA. Si la prueba busca evaluar el conocimiento individual… Sin embargo, si el objetivo es…"_ →
+  separa el problema en casos y explicita supuestos.
+- **Creativa**: _"Prohibir la IA en pruebas prácticas de programación sería como negar a un pintor el
+  uso de un pincel moderno…"_ → analogía, propuesta alternativa y pregunta retórica final.
+
+## La tarjeta del debate (interfaz)
+
+- **Personalidades**: un selector por participante (grupo de opciones con las flechas del teclado) y
+  la descripción de la personalidad elegida debajo. Se envía su identificador a la API.
+- **Animación por personalidad**: el avatar BoopFace de cada participante hace un gesto propio de su
+  personalidad al elegirla, al pasar por ella con el ratón o el teclado y en cada intervención:
+  analítica `inspect` (examina), escéptica `wary` (desconfía), pragmática `affirm` (asiente),
+  creativa `bounce` (salta), empática `love` (corazón), estratega `ponder` (medita), pedagógica
+  `wink` (guiña) y conciliadora `bow` (reverencia). Se definen en `GESTO_PERFIL`
+  ([components/avatar-ia.tsx](components/avatar-ia.tsx)).
+- **Voz**: con el interruptor **Con voz**, cada intervención se puede escuchar (🔊 Escuchar) y
+  **Reproducir con voz** lee los turnos seguidos y pasa al siguiente cuando termina el audio. La
+  conclusión la lee la moderadora. El audio lo genera OpenAI (`gpt-4o-mini-tts`) desde el servidor en
+  `POST /api/voz` (`{ "texto", "quien": "openai" | "mistral" | "moderadora", "perfil"? }` →
+  `audio/mpeg`), con una voz por IA (`sage`, `ash`, `coral`) y un tono según la personalidad. El
+  navegador mide el volumen del audio y lo pasa a BoopFace (`setVoiceLevel`), así los ojos del avatar
+  se mueven al hablar. Si `/api/voz` falla, se usa la voz del navegador (Web Speech API).
+- **Validación**: con la pregunta vacía o solo espacios el botón se desactiva y no se envía nada;
+  durante la generación se desactivan el envío y la configuración.
+- **Espera y reintento**: avatares "pensando" y cronómetro. Si algo falla, la tarjeta dice qué parte
+  ha fallado y ofrece **Reintentar** conservando pregunta y personalidades.
+- **En directo**: las intervenciones aparecen en cuanto llegan (modo streaming) y se pueden recorrer
+  mientras DeepSeek prepara la conclusión.
+- **Navegación**: **Anterior**/**Siguiente**, contador «Turno 2 de 4», puntos de la línea de tiempo,
+  filtro **Todos / OpenAI / Mistral** y flechas ← → del teclado. Todo se hace con los datos ya
+  recibidos. Cada intervención muestra quién habla, la ronda y su personalidad.
+- **Reproducir / Pausar**: avanza solo cada 4,5 s y se detiene en el último turno o al iniciar otro
+  debate.
+- **Cierre y reinicio**: la conclusión de la moderadora va destacada (cristal con brillo salvia). Al
+  iniciar otro debate se reinician el turno, el filtro y la reproducción.
+- **Diseño**: tarjetas de cristal (glasscn) con controles neumórficos — superficies del mismo tono y
+  sombras suaves claras/oscuras; los botones activos quedan hundidos y los desactivados pierden el
+  relieve. El foco de teclado se ve siempre (contorno claro). Configuración, intervenciones y
+  conclusión tienen tratamientos distintos.
+- **Comprobado**: debate completo usando solo el teclado (Tab, flechas, Enter, Ctrl+Enter) y vista a
+  390 px de ancho sin desbordamiento horizontal.
 
 ## Despliegue en Vercel: por qué falla Ollama y cómo se resuelve
 

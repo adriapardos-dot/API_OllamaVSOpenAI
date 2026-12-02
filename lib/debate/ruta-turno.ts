@@ -8,7 +8,7 @@ const MAX_CARACTERES = 8000
 
 /**
  * POST /api/openai y /api/mistral — genera UNA intervención en streaming.
- * Body: { "perfil": "optimista", "messages": [{ "role": "user", "content": "…" }] }
+ * Body: { "perfil": "analitica", "messages": [{ "role": "user", "content": "…" }] }
  *
  * La usa el modo "navegador" (Vercel): el navegador orquesta el debate, pero
  * las claves de OpenAI y Mistral nunca salen del servidor. El prompt de

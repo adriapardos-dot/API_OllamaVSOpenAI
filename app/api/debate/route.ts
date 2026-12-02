@@ -52,10 +52,13 @@ export async function POST(req: Request) {
   }
 
   const { pregunta, perfiles, rondas, inicia } = v.config
+  const stream = (body as { stream?: unknown }).stream === true
   log(
     id,
-    `petición: «${pregunta.slice(0, 80)}» openai=${perfiles.openai} mistral=${perfiles.mistral} rondas=${rondas} inicia=${inicia}`
+    `petición: «${pregunta.slice(0, 80)}» openai=${perfiles.openai} mistral=${perfiles.mistral} rondas=${rondas} inicia=${inicia}${stream ? " (stream)" : ""}`
   )
+
+  if (stream) return debateEnStream(v.config, id, req.signal)
 
   try {
     const resultado = await ejecutarDebate(v.config, id, req.signal)
@@ -78,6 +81,63 @@ export async function POST(req: Request) {
       { status: 500 }
     )
   }
+}
+
+/**
+ * Con "stream": true la respuesta es NDJSON (un objeto JSON por línea), para que
+ * la interfaz muestre cada intervención mientras DeepSeek prepara la síntesis:
+ *   {"tipo":"turno","turno":{...}}           una por intervención
+ *   {"tipo":"moderando","modelo":"..."}      empieza la moderación
+ *   {"tipo":"fin","resultado":{...}}         mismo JSON que sin stream
+ *   {"tipo":"error","status":503,"error":{...},"turnos":[...]}
+ * La validación se hace antes: una entrada inválida sigue devolviendo 400.
+ */
+function debateEnStream(
+  cfg: Parameters<typeof ejecutarDebate>[0],
+  id: string,
+  signal: AbortSignal
+) {
+  const enc = new TextEncoder()
+  const cuerpo = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const enviar = (o: unknown) => {
+        try {
+          controller.enqueue(enc.encode(JSON.stringify(o) + "\n"))
+        } catch {}
+      }
+      try {
+        const resultado = await ejecutarDebate(cfg, id, signal, enviar)
+        log(id, `✓ debate completado en ${resultado.duracion_ms} ms`)
+        enviar({ tipo: "fin", resultado: { ok: true, ...resultado } })
+      } catch (e) {
+        if (e instanceof FalloIntegracion) {
+          enviar({
+            tipo: "error",
+            status: e.status,
+            error: e.toJSON(),
+            turnos: e.turnos,
+          })
+        } else {
+          log(id, `✗ error inesperado: ${(e as Error).message}`)
+          enviar({
+            tipo: "error",
+            status: 500,
+            error: { fase: "servidor", mensaje: "Error interno del servidor." },
+          })
+        }
+      } finally {
+        try {
+          controller.close()
+        } catch {}
+      }
+    },
+  })
+  return new Response(cuerpo, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
+  })
 }
 
 function errorValidacion(detalles: string[]) {
