@@ -428,6 +428,8 @@ export interface Turno extends TurnoBase {
   personalidad: PerfilId
   /** Expresión que eligió el modelo, ya validada contra el catálogo. */
   expresion: Expresion
+  /** Fragmentos clave del texto (validados: aparecen literalmente en él). */
+  destacados: string[]
   proveedor: string
   modelo_api: string
   perfil_nombre: string
@@ -484,7 +486,7 @@ export async function ejecutarDebate(
       const dur = Date.now() - t0
       log(
         id,
-        `← ${participante.padEnd(8)} OK ${dur} ms, ${r.texto.length} caracteres, expresion=${r.expresion}${r.expresion_recibida ? ` (recibida "${r.expresion_recibida}" no válida → idle)` : ""}`
+        `← ${participante.padEnd(8)} OK ${dur} ms, ${r.texto.length} caracteres, expresion=${r.expresion}, destacados=${r.destacados.length}${r.expresion_recibida ? ` (recibida "${r.expresion_recibida}" no válida → idle)` : ""}`
       )
       const turno: Turno = {
         orden: turnos.length + 1,
@@ -493,6 +495,7 @@ export async function ejecutarDebate(
         personalidad: perfil,
         texto: r.texto,
         expresion: r.expresion,
+        destacados: r.destacados,
         participante,
         perfil,
         proveedor: NOMBRE[participante],

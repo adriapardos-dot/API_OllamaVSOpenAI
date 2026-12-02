@@ -16,6 +16,7 @@ import {
   esExpresion,
   type Expresion,
   type PerfilId,
+  validarDestacados,
 } from "./perfiles"
 
 export const OLLAMA_URL = (
@@ -124,6 +125,7 @@ export interface TurnoRemoto {
   personalidad: PerfilId
   texto: string
   expresion: Expresion
+  destacados: string[]
   modelo_api: string
 }
 
@@ -159,6 +161,7 @@ export async function pedirTurno(
   return {
     ...(data as TurnoRemoto),
     expresion: esExpresion(data.expresion) ? data.expresion : "idle",
+    destacados: validarDestacados(data.texto, data.destacados),
   }
 }
 

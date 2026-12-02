@@ -54,6 +54,8 @@ interface TurnoUI {
   texto: string
   /** Expresión elegida por el modelo y validada; se reproduce con play(). */
   expresion: Expresion
+  /** Fragmentos literales del texto que el modelo marca como importantes. */
+  destacados?: string[]
   enCurso?: boolean
 }
 
@@ -180,6 +182,8 @@ export function Debate({
 
   // --- Voz ---
   const [voz, setVoz] = useState(true)
+  /** Subrayar los fragmentos clave que marca cada modelo. */
+  const [subrayar, setSubrayar] = useState(true)
   /** Qué se está leyendo en voz alta: el orden de un turno o la conclusión. */
   const [hablando, setHablando] = useState<number | "conclusion" | null>(null)
   const [avisoVoz, setAvisoVoz] = useState("")
@@ -456,6 +460,7 @@ export function Debate({
         perfil,
         texto: r.texto,
         expresion: r.expresion,
+        destacados: r.destacados,
       })
       setTurnos([...hechos])
     }
@@ -814,7 +819,13 @@ export function Debate({
                 </p>
               </div>
 
-              {actual && <Intervencion key={actual.orden} turno={actual} />}
+              {actual && (
+                <Intervencion
+                  key={actual.orden}
+                  turno={actual}
+                  subrayar={subrayar}
+                />
+              )}
 
               {/* Línea de tiempo */}
               {visibles.length > 1 && (
@@ -886,9 +897,21 @@ export function Debate({
                   {avisoVoz}
                 </p>
               )}
-              <p className="-mt-2 text-center text-[0.7rem] text-ceniza/45">
-                También puedes usar las flechas ← → del teclado.
-              </p>
+              <div className="-mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[0.7rem] text-ceniza/55">
+                <button
+                  type="button"
+                  onClick={() => setSubrayar((v) => !v)}
+                  aria-pressed={subrayar}
+                  className="neu-elevado neu-boton rounded-full px-3 py-1 text-[0.7rem] text-ceniza/80"
+                >
+                  {subrayar ? "Subrayado: activado" : "Subrayado: desactivado"}
+                </button>
+                <span>
+                  <mark className="subrayado-clave">Subrayado</mark>: ideas
+                  clave que marca cada modelo.
+                </span>
+                <span>También puedes usar las flechas ← → del teclado.</span>
+              </div>
             </GlassCard>
           )}
 
@@ -983,7 +1006,48 @@ export function Debate({
   )
 }
 
-function Intervencion({ turno: t }: { turno: TurnoUI }) {
+/**
+ * Texto de una intervención con los fragmentos clave subrayados. Los
+ * fragmentos ya vienen validados del servidor (aparecen tal cual en el texto).
+ */
+function TextoSubrayado({
+  texto,
+  destacados = [],
+}: {
+  texto: string
+  destacados?: string[]
+}) {
+  const minus = texto.toLowerCase()
+  const tramos = destacados
+    .map((f) => {
+      const i = minus.indexOf(f.toLowerCase())
+      return i < 0 ? null : ([i, i + f.length] as const)
+    })
+    .filter((x): x is readonly [number, number] => x !== null)
+    .sort((a, b) => a[0] - b[0])
+  const partes: React.ReactNode[] = []
+  let cursor = 0
+  for (const [a, b] of tramos) {
+    if (a < cursor) continue // solapado: se ignora
+    if (a > cursor) partes.push(texto.slice(cursor, a))
+    partes.push(
+      <mark key={a} className="subrayado-clave">
+        {texto.slice(a, b)}
+      </mark>
+    )
+    cursor = b
+  }
+  partes.push(texto.slice(cursor))
+  return <>{partes}</>
+}
+
+function Intervencion({
+  turno: t,
+  subrayar,
+}: {
+  turno: TurnoUI
+  subrayar: boolean
+}) {
   const ac = ACENTO[t.participante]
   return (
     <GlassCard
@@ -1015,8 +1079,15 @@ function Intervencion({ turno: t }: { turno: TurnoUI }) {
         </span>
       </header>
       <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap text-ceniza/95">
-        {t.texto}
+        {subrayar ? (
+          <TextoSubrayado texto={t.texto} destacados={t.destacados} />
+        ) : (
+          t.texto
+        )}
       </p>
+      {subrayar && t.destacados?.length ? (
+        <p className="sr-only">Ideas clave: {t.destacados.join("; ")}.</p>
+      ) : null}
     </GlassCard>
   )
 }

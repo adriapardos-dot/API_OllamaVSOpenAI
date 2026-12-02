@@ -239,3 +239,22 @@ input:checked + .neu-boton {
     animation: none;
   }
 }
+
+/* Subrayado de las ideas clave de cada intervención: trazo salvia bajo el
+   texto y un fondo muy suave, legible sobre el cristal oscuro. */
+mark.subrayado-clave {
+  color: var(--color-ceniza);
+  background: linear-gradient(
+    to top,
+    rgba(132, 169, 140, 0.32) 0%,
+    rgba(132, 169, 140, 0.32) 38%,
+    transparent 38%
+  );
+  text-decoration: underline;
+  text-decoration-color: var(--color-salvia);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 500;
+}

@@ -154,6 +154,38 @@ const GUION: [Quien, Expresion, string][] = [
   ],
 ]
 
+/** Idea clave subrayada de cada turno (fragmento literal de su texto). */
+const CLAVES: string[] = [
+  "¿prohibimos la IA en las pruebas prácticas",
+  "se evalúe cómo la dirigimos",
+  "qué parte del código entiende de verdad",
+  "que explique cada decisión en voz alta",
+  "exige tiempo y un evaluador por alumno",
+  "diez minutos de defensa y una rúbrica común",
+  "aporta evidencia de comprensión",
+  "que el alumno justifique su código",
+  "sabremos quién la revisa y quién copia",
+  "es una forma ingeniosa de evaluar",
+  "mide revisar y corregir, no solo escribir",
+  "hay que dominar lo básico sin ayuda",
+  "falla con quien aún no sabe leer código",
+  "la IA solo maquilla las carencias",
+  "centrémonos en el diseño de la prueba",
+  "un código que nadie entiende",
+  "Pido calma y argumentos",
+  "la IA puede darle confianza",
+  "necesito datos",
+  "lejos del mundo laboral",
+  "me pierdo",
+  "si usa IA o no",
+  "el examen mide la suerte",
+  "Damos una vuelta más a la idea",
+  "fundamentos sin IA en primero",
+  "cómo medir la comprensión sin un evaluador por alumno",
+  "el debate empieza a dar vueltas",
+  "A continuación, la conclusión",
+]
+
 export interface TurnoDemo {
   orden: number
   ronda: number
@@ -161,6 +193,7 @@ export interface TurnoDemo {
   perfil?: PerfilId
   texto: string
   expresion: Expresion
+  destacados: string[]
 }
 
 export const TURNOS_DEMO: TurnoDemo[] = GUION.map(
@@ -171,6 +204,7 @@ export const TURNOS_DEMO: TurnoDemo[] = GUION.map(
     perfil: quien === "moderadora" ? undefined : PERFILES_DEMO[quien],
     texto,
     expresion,
+    destacados: [CLAVES[i]],
   })
 )
 

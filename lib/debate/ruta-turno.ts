@@ -70,6 +70,7 @@ export async function manejarTurno(parte: Participante, req: Request) {
       personalidad: perfil,
       texto: r.texto,
       expresion: r.expresion,
+      destacados: r.destacados,
       modelo_api: r.modelo,
     })
   } catch (e) {

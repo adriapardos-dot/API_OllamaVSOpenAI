@@ -283,6 +283,25 @@ cada turno (`modelo`) y la conclusión trae también `expresion`.
 golpe, y al avanzar o retroceder se reproduce la expresión del turno mostrado. La conclusión
 reproduce la expresión elegida por DeepSeek.
 
+### Subrayado de las ideas clave
+
+Cada modelo devuelve también `destacados`: de 1 a 3 fragmentos **copiados literalmente** de su texto
+con sus ideas clave (tesis, dato u objeción principal):
+
+```json
+{
+  "texto": "…",
+  "expresion": "wary",
+  "destacados": ["qué parte del código entiende de verdad"]
+}
+```
+
+El servidor (`validarDestacados` en [lib/debate/perfiles.ts](lib/debate/perfiles.ts)) solo conserva
+los fragmentos que aparecen tal cual en el texto, sin repetirse ni solaparse y como máximo 3, así nunca
+se subraya algo que el modelo no dijo. La tarjeta los muestra subrayados en salvia; el botón
+**«Subrayado: activado/desactivado»** permite quitarlo, y los lectores de pantalla reciben un resumen
+«Ideas clave: …». El modo de prueba incluye una idea clave por turno.
+
 ### Los 28 estados y el modo de prueba
 
 `idle`, `bored`, `waiting-spin`, `waiting-wrap`, `waiting-wave`, `input`, `affirm`, `success`,

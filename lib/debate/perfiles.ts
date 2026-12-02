@@ -411,13 +411,46 @@ Tu avatar animado muestra una expresión en cada intervención. Elígela TÚ seg
 Catálogo (usa exactamente uno de estos valores):
 ${CATALOGO_PROMPT}
 
+Subraya lo importante: en "destacados" copia LITERALMENTE de tu texto entre 1 y 3 fragmentos
+breves (de 3 a 12 palabras) con tus ideas clave: tu tesis, el dato o la objeción principal.
+Deben aparecer exactamente igual en "texto" (mismas palabras, tildes y signos).
+
 Formato de salida: devuelve ÚNICAMENTE un objeto JSON válido, sin texto fuera de él:
-{"texto": "tu intervención", "expresion": "uno de los valores del catálogo"}`
+{"texto": "tu intervención", "expresion": "uno de los valores del catálogo", "destacados": ["fragmento literal", "..."]}`
+}
+
+export const MAX_DESTACADOS = 3
+
+/**
+ * Valida los fragmentos destacados: solo se conservan los que aparecen tal
+ * cual en el texto (sin distinguir mayúsculas), sin repetirse ni solaparse,
+ * con un máximo de 3. Así nunca se subraya algo que el modelo no dijo.
+ */
+export function validarDestacados(texto: string, bruto: unknown): string[] {
+  if (!Array.isArray(bruto)) return []
+  const minus = texto.toLowerCase()
+  const usados: [number, number][] = []
+  const out: string[] = []
+  for (const f of bruto) {
+    if (typeof f !== "string") continue
+    const frag = f.trim().replace(/^["«]|["»]$/g, "")
+    if (frag.length < 4 || frag.length > 160) continue
+    const i = minus.indexOf(frag.toLowerCase())
+    if (i < 0) continue
+    const j = i + frag.length
+    if (usados.some(([a, b]) => i < b && j > a)) continue
+    usados.push([i, j])
+    out.push(texto.slice(i, j))
+    if (out.length === MAX_DESTACADOS) break
+  }
+  return out
 }
 
 export interface Intervencion {
   texto: string
   expresion: Expresion
+  /** Fragmentos literales del texto que el modelo marca como lo importante. */
+  destacados: string[]
   /** Valor que devolvió el modelo si no era válido (para el registro). */
   expresion_recibida?: string
 }
@@ -430,6 +463,7 @@ export function parseIntervencion(contenido: string): Intervencion {
   const limpio = limpiarRazonamiento(contenido)
   let texto = limpio
   let bruta: unknown
+  let destacadosBrutos: unknown
   const ini = limpio.indexOf("{")
   const fin = limpio.lastIndexOf("}")
   if (ini >= 0 && fin > ini) {
@@ -440,13 +474,16 @@ export function parseIntervencion(contenido: string): Intervencion {
       >
       if (typeof obj.texto === "string") texto = obj.texto.trim()
       bruta = obj.expresion
+      destacadosBrutos = obj.destacados
     } catch {
       /* no es JSON: se conserva el texto completo */
     }
   }
-  if (esExpresion(bruta)) return { texto, expresion: bruta }
+  const destacados = validarDestacados(texto, destacadosBrutos)
+  if (esExpresion(bruta)) return { texto, expresion: bruta, destacados }
   return {
     texto,
+    destacados,
     expresion: "idle",
     expresion_recibida: bruta === undefined ? "(sin campo)" : String(bruta),
   }
