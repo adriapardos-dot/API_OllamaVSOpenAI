@@ -389,7 +389,9 @@ export async function comprobarOllama(externa?: AbortSignal) {
   } catch (e) {
     const f = clasificar("ollama", e, t, timeout, externa)
     if (f.tipo === "no_disponible" || f.tipo === "timeout") {
-      f.message = `Ollama no está disponible en ${ollamaUrl()}. Arráncalo con "ollama serve" (o abre la app de Ollama).`
+      f.message = process.env.VERCEL
+        ? `En Vercel el servidor no puede llegar a tu Ollama (${ollamaUrl()} es la máquina de Vercel). Usa el modo «Navegador → Ollama» con Ollama abierto en tu ordenador.`
+        : `Ollama no está disponible en ${ollamaUrl()}. Arráncalo con "ollama serve" (o abre la app de Ollama).`
     }
     throw f
   }

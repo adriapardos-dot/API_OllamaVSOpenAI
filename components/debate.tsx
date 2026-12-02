@@ -62,8 +62,11 @@ const etiqueta = "text-[0.65rem] tracking-[0.3em] text-salvia uppercase"
 
 export function Debate({
   modelos,
+  modoInicial = "servidor",
 }: {
   modelos: Record<Participante | "ollama", string>
+  /** En Vercel el servidor no llega a tu Ollama: se empieza en modo navegador. */
+  modoInicial?: Modo
 }) {
   // --- Configuración ---
   const [pregunta, setPregunta] = useState(SUGERENCIAS[0])
@@ -82,7 +85,7 @@ export function Debate({
   const verGesto = (p: Participante, perfil: PerfilId) =>
     setPrevia((s) => ({ ...s, [p]: { perfil, n: s[p].n + 1 } }))
   const [rondas, setRondas] = useState(RONDAS.defecto)
-  const [modo, setModo] = useState<Modo>("servidor")
+  const [modo, setModo] = useState<Modo>(modoInicial)
 
   // --- Resultado ---
   const [turnos, setTurnos] = useState<TurnoUI[]>([])

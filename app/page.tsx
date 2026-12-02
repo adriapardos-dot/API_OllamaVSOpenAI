@@ -64,7 +64,11 @@ export default function Page() {
           </p>
         </header>
 
-        <Debate modelos={m} />
+        <Debate
+          modelos={m}
+          // En Vercel (VERCEL=1) la moderación debe hacerse desde el navegador.
+          modoInicial={process.env.VERCEL ? "navegador" : "servidor"}
+        />
 
         <footer className="text-center text-[0.7rem] tracking-[0.3em] text-ceniza/30 uppercase">
           {m.openai} · {m.mistral} · {m.ollama}
