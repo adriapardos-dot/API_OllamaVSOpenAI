@@ -1,3 +1,5 @@
+import { headers } from "next/headers"
+
 import { AvatarIA } from "@/components/avatar-ia"
 import { Debate } from "@/components/debate"
 import { modelos } from "@/lib/debate/servidor"
@@ -6,8 +8,12 @@ import { modelos } from "@/lib/debate/servidor"
 // las claves nunca salen de lib/debate/servidor.ts.
 export const dynamic = "force-dynamic"
 
-export default function Page() {
+export default async function Page() {
   const m = modelos()
+  // Si la página no se abre desde localhost (p. ej. en Vercel), el servidor no
+  // puede llegar a tu Ollama: la tarjeta empieza en modo navegador.
+  const host = (await headers()).get("host") ?? ""
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
   return (
     <div className="mesa dark grano relative min-h-svh overflow-hidden bg-carbon text-ceniza selection:bg-salvia selection:text-carbon">
       {/* Fondo: retícula de puntos y formas definidas. El cristal necesita algo
@@ -64,11 +70,7 @@ export default function Page() {
           </p>
         </header>
 
-        <Debate
-          modelos={m}
-          // En Vercel (VERCEL=1) la moderación debe hacerse desde el navegador.
-          modoInicial={process.env.VERCEL ? "navegador" : "servidor"}
-        />
+        <Debate modelos={m} modoInicial={local ? "servidor" : "navegador"} />
 
         <footer className="text-center text-[0.7rem] tracking-[0.3em] text-ceniza/30 uppercase">
           {m.openai} · {m.mistral} · {m.ollama}
