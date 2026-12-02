@@ -56,7 +56,7 @@ export async function* streamReply(
 const ayudaOllama = () => `Revisa:
 1) Que Ollama está abierto en este ordenador ("ollama serve" o la app de Ollama).
 2) Que OLLAMA_ORIGINS permite este origen (${typeof window !== "undefined" ? window.location.origin : "tu dominio"}) y que reiniciaste Ollama después de cambiarlo.
-3) Que tu navegador permite que una web pública acceda a localhost (Safari y Brave lo bloquean; Chrome puede pedir permiso de "red local").`
+3) Que Chrome/Edge tiene permiso de «Acceso a la red local» para esta web: pulsa el icono de ajustes a la izquierda de la dirección → «Acceso a la red local» → Permitir, y vuelve a intentarlo. Safari y Brave no lo permiten.`
 
 async function* streamOllama(
   messages: ChatMsg[],
