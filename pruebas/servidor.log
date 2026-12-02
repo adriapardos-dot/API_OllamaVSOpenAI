@@ -1,0 +1,81 @@
+
+> API_ClaudeXOpenIA@0.0.1 dev
+> next dev
+
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.102.23:3000
+- Environments: .env.local
+✓ Ready in 428ms
+✓ Running next.config.ts took 36ms
+
+ GET /api/debate 200 in 67ms (next.js: 53ms, application-code: 13ms)
+[debate 9f4c44d4] petición: «¿Debería prohibirse el móvil en los institutos?» openai=optimista mistral=esceptico rondas=2 inicia=openai
+[debate 9f4c44d4] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 9f4c44d4] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 9f4c44d4] → openai   turno 1 (ronda 1, perfil optimista, modelo gpt-4.1-mini)
+[debate 9f4c44d4] ← openai   OK 2142 ms, 651 caracteres
+[debate 9f4c44d4] → mistral  turno 2 (ronda 1, perfil esceptico, modelo mistral-small-latest)
+[debate 9f4c44d4] ← mistral  OK 1736 ms, 678 caracteres
+[debate 9f4c44d4] → openai   turno 3 (ronda 2, perfil optimista, modelo gpt-4.1-mini)
+[debate 9f4c44d4] ← openai   OK 1958 ms, 692 caracteres
+[debate 9f4c44d4] → mistral  turno 4 (ronda 2, perfil esceptico, modelo mistral-small-latest)
+[debate 9f4c44d4] ← mistral  OK 1800 ms, 649 caracteres
+[debate 9f4c44d4] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 9f4c44d4] ← ollama   OK 103536 ms, 3 acuerdos, 3 desacuerdos
+[debate 9f4c44d4] ✓ debate completado en 111177 ms
+ POST /api/debate 200 in 111s (next.js: 1.0ms, application-code: 111s)
+[debate 0cb82a1b] petición: «¿Debería prohibirse el móvil en los institutos?» openai=provocador mistral=esceptico rondas=2 inicia=openai
+[debate 0cb82a1b] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 0cb82a1b] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate 0cb82a1b] → openai   turno 1 (ronda 1, perfil provocador, modelo gpt-4.1-mini)
+[debate 0cb82a1b] ← openai   OK 2526 ms, 673 caracteres
+[debate 0cb82a1b] → mistral  turno 2 (ronda 1, perfil esceptico, modelo mistral-small-latest)
+[debate 0cb82a1b] ← mistral  OK 1996 ms, 677 caracteres
+[debate 0cb82a1b] → openai   turno 3 (ronda 2, perfil provocador, modelo gpt-4.1-mini)
+[debate 0cb82a1b] ← openai   OK 3262 ms, 736 caracteres
+[debate 0cb82a1b] → mistral  turno 4 (ronda 2, perfil esceptico, modelo mistral-small-latest)
+[debate 0cb82a1b] ← mistral  OK 1783 ms, 693 caracteres
+[debate 0cb82a1b] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate 0cb82a1b] ← ollama   OK 39262 ms, 3 acuerdos, 3 desacuerdos
+[debate 0cb82a1b] ✓ debate completado en 48833 ms
+ POST /api/debate 200 in 49s (next.js: 1.2ms, application-code: 49s)
+[debate 984ba92b] ✗ validación: 'pregunta' no puede estar vacía. → No se contacta con ningún modelo.
+ POST /api/debate 400 in 4ms (next.js: 0.9ms, application-code: 4ms)
+[debate a8bebb41] ✗ validación: Perfil desconocido para 'mistral': "pirata". Válidos: optimista, esceptico, pragmatico, etico, provocador. → No se contacta con ningún modelo.
+ POST /api/debate 400 in 5ms (next.js: 0.9ms, application-code: 4ms)
+[debate 58045b59] petición: «¿Debería prohibirse el móvil en los institutos?» openai=optimista mistral=esceptico rondas=2 inicia=openai
+[debate 58045b59] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate 58045b59] ✗ ollama falló [no_disponible] en fase moderacion: Ollama no está disponible en http://localhost:11434. Arráncalo con "ollama serve" (o abre la app de Ollama).
+ POST /api/debate 503 in 6ms (next.js: 0.8ms, application-code: 5ms)
+[debate e678941b] petición: «¿Debería prohibirse el móvil en los institutos?» openai=optimista mistral=esceptico rondas=2 inicia=openai
+[debate e678941b] → ollama   GET /api/tags (comprobación previa de la moderadora)
+[debate e678941b] ← ollama   OK, modelo deepseek-r1:8b disponible
+[debate e678941b] → openai   turno 1 (ronda 1, perfil optimista, modelo gpt-4.1-mini)
+[debate e678941b] ← openai   OK 3031 ms, 664 caracteres
+[debate e678941b] → mistral  turno 2 (ronda 1, perfil esceptico, modelo mistral-small-latest)
+[debate e678941b] ← mistral  OK 1932 ms, 723 caracteres
+[debate e678941b] → openai   turno 3 (ronda 2, perfil optimista, modelo gpt-4.1-mini)
+[debate e678941b] ← openai   OK 2591 ms, 758 caracteres
+[debate e678941b] → mistral  turno 4 (ronda 2, perfil esceptico, modelo mistral-small-latest)
+[debate e678941b] ← mistral  OK 2033 ms, 767 caracteres
+[debate e678941b] → ollama   moderación con deepseek-r1:8b (4 intervenciones)
+[debate e678941b] ← ollama   OK 43276 ms, 3 acuerdos, 3 desacuerdos
+[debate e678941b] ✓ debate completado en 52868 ms
+ POST /api/debate 200 in 53s (next.js: 0.9ms, application-code: 53s)
+ GET / 200 in 239ms (next.js: 126ms, application-code: 114ms)
+ GET / 200 in 41ms (next.js: 2ms, application-code: 39ms)
+✓ Compiled in 38ms
+ GET / 200 in 25ms (next.js: 8ms, application-code: 18ms)
+ GET / 200 in 20ms (next.js: 1.1ms, application-code: 19ms)
+✓ Compiled in 351ms
+ GET / 200 in 19ms (next.js: 3ms, application-code: 16ms)
+✓ Compiled in 32ms
+✓ Compiled in 26ms
+✓ Compiled in 19ms
+ GET / 200 in 23ms (next.js: 1.3ms, application-code: 21ms)
+ GET / 200 in 28ms (next.js: 1.4ms, application-code: 27ms)
+ GET / 200 in 23ms (next.js: 0.9ms, application-code: 22ms)
+ GET / 200 in 22ms (next.js: 1.0ms, application-code: 21ms)
+✓ Compiled in 78ms
+ GET / 200 in 19ms (next.js: 4ms, application-code: 15ms)

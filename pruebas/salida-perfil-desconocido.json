@@ -1,0 +1,1 @@
+{"ok":false,"error":{"fase":"validacion","tipo":"entrada_invalida","mensaje":"Configuración del debate no válida. No se ha contactado con ningún modelo.","detalles":["Perfil desconocido para 'mistral': \"pirata\". Válidos: optimista, esceptico, pragmatico, etico, provocador."]},"perfiles_disponibles":["optimista","esceptico","pragmatico","etico","provocador"]}

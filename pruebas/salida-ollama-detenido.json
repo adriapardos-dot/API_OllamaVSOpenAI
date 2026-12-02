@@ -1,0 +1,1 @@
+{"ok":false,"id":"58045b59","error":{"fase":"moderacion","parte":"ollama","proveedor":"DeepSeek (Ollama)","tipo":"no_disponible","mensaje":"Ollama no está disponible en http://localhost:11434. Arráncalo con \"ollama serve\" (o abre la app de Ollama)."},"turnos":[]}

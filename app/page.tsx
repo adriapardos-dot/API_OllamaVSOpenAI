@@ -1,56 +1,52 @@
-import { Playground } from "@/components/playground"
-import { agents } from "@/lib/ai/agents"
+import { Debate } from "@/components/debate"
+import { modelos } from "@/lib/debate/servidor"
 
-const endpoints = [
-  ["GET", "/api/health", "Estado de Ollama y DeepSeek"],
-  ["GET", "/api/models", "Modelos disponibles por proveedor"],
-  ["GET", "/api/agents", "Lista de agentes"],
-  ["POST", "/api/agents/:id/chat", "Conversar con un agente (stream opcional)"],
-  ["POST", "/api/equipo", "Planificador → ejecutor → revisor"],
-]
+// Los nombres de modelo se leen en el servidor y se pasan como props;
+// las claves nunca salen de lib/debate/servidor.ts.
+export const dynamic = "force-dynamic"
 
 export default function Page() {
-  const agentList = Object.values(agents).map(({ id, name, description }) => ({
-    id,
-    name,
-    description,
-  }))
-
+  const m = modelos()
   return (
-    <main className="mx-auto flex min-h-svh max-w-4xl flex-col gap-8 px-4 py-10 text-sm text-neutral-900 sm:px-6 dark:text-neutral-100">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">API de agentes IA</h1>
-        <p className="text-neutral-600 dark:text-neutral-400">
-          Agentes sobre Ollama (local, <code>deepseek-r1:8b</code>) y la API
-          cloud de DeepSeek.
-        </p>
-      </header>
+    <div className="grano relative min-h-svh overflow-hidden bg-caoba text-crema selection:bg-granate selection:text-crema">
+      {/* Resplandores de fondo */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-48 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-vino/40 blur-[140px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-[60%] -right-40 h-[28rem] w-[28rem] rounded-full bg-cereza/40 blur-[120px]"
+      />
 
-      <section className="flex flex-col gap-2">
-        <h2 className="font-medium">Endpoints</h2>
-        <div className="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
-          <table className="w-full text-left">
-            <tbody>
-              {endpoints.map(([method, path, desc]) => (
-                <tr
-                  key={path}
-                  className="border-b border-neutral-200 last:border-0 dark:border-neutral-800"
-                >
-                  <td className="px-3 py-2 font-mono text-xs font-semibold">
-                    {method}
-                  </td>
-                  <td className="px-3 py-2 font-mono text-xs">{path}</td>
-                  <td className="px-3 py-2 text-neutral-600 dark:text-neutral-400">
-                    {desc}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <main className="relative mx-auto flex max-w-4xl flex-col gap-12 px-4 py-14 sm:px-6 sm:py-20">
+        <header className="flex flex-col items-center gap-5 text-center">
+          <p className="text-[0.7rem] tracking-[0.4em] text-rosa uppercase">
+            OpenAI · Mistral · DeepSeek
+          </p>
+          <h1 className="font-serif text-5xl leading-[0.9] font-medium sm:text-8xl">
+            Mesa de <em className="text-granate">debate</em>
+          </h1>
+          <div className="flex items-center gap-3 text-rosa/70">
+            <span className="h-px w-12 bg-gradient-to-r from-transparent to-granate" />
+            <span className="font-serif text-lg italic">
+              dos voces, una moderadora
+            </span>
+            <span className="h-px w-12 bg-gradient-to-l from-transparent to-granate" />
+          </div>
+          <p className="max-w-xl text-sm leading-relaxed text-crema/60">
+            Elige una pregunta y la personalidad de cada participante. OpenAI y
+            Mistral la discuten por turnos y DeepSeek, en tu ordenador, resume
+            acuerdos, desacuerdos y lo que queda abierto.
+          </p>
+        </header>
 
-      <Playground agents={agentList} />
-    </main>
+        <Debate modelos={m} />
+
+        <footer className="text-center text-[0.7rem] tracking-[0.3em] text-crema/30 uppercase">
+          {m.openai} · {m.mistral} · {m.ollama}
+        </footer>
+      </main>
+    </div>
   )
 }
