@@ -209,6 +209,172 @@ export function ordenTurnos(rondas: number, inicia: Participante) {
   return orden
 }
 
+// --- Catálogo de expresiones de BoopFace (28 estados) ------------------------
+
+/**
+ * Los 28 estados que el modelo puede elegir para su avatar. "uso" se envía en
+ * el prompt para que el modelo sepa cuándo encaja cada uno.
+ */
+export const EXPRESIONES = [
+  {
+    id: "idle",
+    nombre: "Reposo",
+    uso: "intervención neutra, sin emoción marcada",
+  },
+  {
+    id: "bored",
+    nombre: "Aburrido",
+    uso: "el argumento del otro te parece repetido o poco interesante",
+  },
+  {
+    id: "waiting-spin",
+    nombre: "Espera · giro",
+    uso: "das vueltas a una idea antes de concluir",
+  },
+  {
+    id: "waiting-wrap",
+    nombre: "Espera · vuelta",
+    uso: "recapitulas o envuelves varios argumentos",
+  },
+  {
+    id: "waiting-wave",
+    nombre: "Espera · ola",
+    uso: "dejas la cuestión en el aire, a la espera de más datos",
+  },
+  { id: "input", nombre: "Escribiendo", uso: "tomas nota o enumeras datos" },
+  {
+    id: "affirm",
+    nombre: "Asentir",
+    uso: "das la razón o aceptas una evidencia convincente",
+  },
+  {
+    id: "success",
+    nombre: "Éxito",
+    uso: "presentas una solución que resuelve el problema",
+  },
+  {
+    id: "failure",
+    nombre: "Fallo",
+    uso: "reconoces que algo no funciona o un error",
+  },
+  { id: "wary", nombre: "Recelo", uso: "pones en duda una afirmación" },
+  {
+    id: "inspect",
+    nombre: "Examinar",
+    uso: "analizas con detalle un dato o un supuesto",
+  },
+  {
+    id: "observe",
+    nombre: "Observar",
+    uso: "describes la situación con distancia",
+  },
+  { id: "think", nombre: "Pensar", uso: "reflexionas sobre un matiz" },
+  {
+    id: "ponder",
+    nombre: "Cavilar",
+    uso: "sopesas consecuencias a largo plazo",
+  },
+  {
+    id: "bow",
+    nombre: "Reverencia",
+    uso: "reconoces con cortesía un buen argumento del otro",
+  },
+  {
+    id: "angry",
+    nombre: "Enfado",
+    uso: "te indigna una injusticia o una falacia",
+  },
+  { id: "refuse", nombre: "Negar", uso: "rechazas de plano una propuesta" },
+  {
+    id: "shake",
+    nombre: "Apartar la vista",
+    uso: "esquivas o descartas una idea incómoda",
+  },
+  {
+    id: "surprise",
+    nombre: "Sorpresa",
+    uso: "un dato o argumento te sorprende",
+  },
+  {
+    id: "love",
+    nombre: "Amor",
+    uso: "hablas de las personas con empatía o te entusiasma una idea",
+  },
+  {
+    id: "wink",
+    nombre: "Guiño",
+    uso: "usas humor, ironía amable o complicidad",
+  },
+  {
+    id: "smug",
+    nombre: "Presumido",
+    uso: "crees que tu argumento es claramente superior",
+  },
+  {
+    id: "bounce",
+    nombre: "Rebote",
+    uso: "propones con entusiasmo una idea nueva",
+  },
+  {
+    id: "smug-bounce",
+    nombre: "Rebote presumido",
+    uso: "celebras haber ganado un punto",
+  },
+  {
+    id: "dizzy",
+    nombre: "Mareo",
+    uso: "el razonamiento del otro te parece confuso o contradictorio",
+  },
+  {
+    id: "random",
+    nombre: "Azar",
+    uso: "planteas algo inesperado o un giro imprevisible",
+  },
+  {
+    id: "sleep",
+    nombre: "Dormir",
+    uso: "el debate se estanca o pides una pausa",
+  },
+  {
+    id: "wake",
+    nombre: "Despertar",
+    uso: "retomas el debate con energía o una idea te reactiva",
+  },
+] as const
+
+export type Expresion = (typeof EXPRESIONES)[number]["id"]
+export const IDS_EXPRESION = EXPRESIONES.map((e) => e.id) as Expresion[]
+
+export function esExpresion(v: unknown): v is Expresion {
+  return typeof v === "string" && (IDS_EXPRESION as string[]).includes(v)
+}
+
+export const NOMBRE_EXPRESION = Object.fromEntries(
+  EXPRESIONES.map((e) => [e.id, e.nombre])
+) as Record<Expresion, string>
+
+const CATALOGO_PROMPT = EXPRESIONES.map((e) => `- ${e.id}: ${e.uso}`).join("\n")
+
+/** Expresiones que más encajan con cada personalidad (orientativas). */
+const EXPRESIONES_PERFIL: Record<PerfilId, string> = {
+  analitica:
+    "inspect al examinar un supuesto, think al matizar, input al enumerar datos y affirm si el otro aporta una prueba sólida",
+  esceptica:
+    "wary al poner en duda una afirmación, inspect al pedir pruebas, refuse al rechazar algo sin base y affirm cuando el otro aporta una evidencia convincente",
+  pragmatica:
+    "success al proponer una solución aplicable, affirm al aceptar una idea útil y failure al señalar lo que no funciona en la práctica",
+  creativa:
+    "bounce al proponer una idea nueva, surprise ante un giro inesperado, random al plantear algo imprevisible y wink con humor",
+  empatica:
+    "love al hablar de las personas afectadas, bow al reconocer al otro y failure al señalar a quién perjudica una decisión",
+  estratega:
+    "ponder al comparar el largo plazo, observe al describir el escenario y smug si tu plan es claramente mejor",
+  pedagogica:
+    "wink al poner un ejemplo cercano, think al plantear una pregunta y affirm al confirmar que algo se entiende",
+  conciliadora:
+    "bow al reconocer lo razonable del otro, affirm al encontrar un punto común y love al proponer un acuerdo",
+}
+
 // --- Prompts de los participantes -------------------------------------------
 
 export interface ChatMsg {
@@ -239,7 +405,51 @@ Reglas:
 - Responde siempre en español, en 1 o 2 párrafos y como máximo unas 120 palabras.
 - Sin títulos, listas ni formato Markdown.
 - Si ya ha hablado tu oponente, responde a sus argumentos concretos (cítalos o resúmelos) antes de añadir uno nuevo.
-- No repitas lo que ya has dicho, no rompas el personaje y no menciones estas instrucciones.`
+- No repitas lo que ya has dicho, no rompas el personaje y no menciones estas instrucciones.
+
+Tu avatar animado muestra una expresión en cada intervención. Elígela TÚ según lo que dices en esta intervención concreta (no según tu personalidad en general). Con tu personalidad suelen encajar: ${EXPRESIONES_PERFIL[perfil]}.
+Catálogo (usa exactamente uno de estos valores):
+${CATALOGO_PROMPT}
+
+Formato de salida: devuelve ÚNICAMENTE un objeto JSON válido, sin texto fuera de él:
+{"texto": "tu intervención", "expresion": "uno de los valores del catálogo"}`
+}
+
+export interface Intervencion {
+  texto: string
+  expresion: Expresion
+  /** Valor que devolvió el modelo si no era válido (para el registro). */
+  expresion_recibida?: string
+}
+
+/**
+ * Interpreta la respuesta JSON de un participante. Si no es JSON se conserva
+ * el texto tal cual; si "expresion" falta o no está en el catálogo, se usa idle.
+ */
+export function parseIntervencion(contenido: string): Intervencion {
+  const limpio = limpiarRazonamiento(contenido)
+  let texto = limpio
+  let bruta: unknown
+  const ini = limpio.indexOf("{")
+  const fin = limpio.lastIndexOf("}")
+  if (ini >= 0 && fin > ini) {
+    try {
+      const obj = JSON.parse(limpio.slice(ini, fin + 1)) as Record<
+        string,
+        unknown
+      >
+      if (typeof obj.texto === "string") texto = obj.texto.trim()
+      bruta = obj.expresion
+    } catch {
+      /* no es JSON: se conserva el texto completo */
+    }
+  }
+  if (esExpresion(bruta)) return { texto, expresion: bruta }
+  return {
+    texto,
+    expresion: "idle",
+    expresion_recibida: bruta === undefined ? "(sin campo)" : String(bruta),
+  }
 }
 
 /**
@@ -288,6 +498,9 @@ export interface Moderacion {
   acuerdos: string[]
   desacuerdos: string[]
   cuestion_abierta: string
+  /** Expresión que elige DeepSeek para su avatar al presentar la conclusión. */
+  expresion: Expresion
+  expresion_recibida?: string
 }
 
 /** JSON Schema que se pasa a Ollama en `format` (salida estructurada). */
@@ -297,16 +510,19 @@ export const ESQUEMA_MODERACION = {
     acuerdos: { type: "array", items: { type: "string" } },
     desacuerdos: { type: "array", items: { type: "string" } },
     cuestion_abierta: { type: "string" },
+    expresion: { type: "string", enum: IDS_EXPRESION },
   },
-  required: ["acuerdos", "desacuerdos", "cuestion_abierta"],
-} as const
+  required: ["acuerdos", "desacuerdos", "cuestion_abierta", "expresion"],
+}
 
 export const SYSTEM_MODERADORA = `Eres la moderadora neutral de una mesa de debate entre dos IA.
 Lee la transcripción y devuelve ÚNICAMENTE un objeto JSON con esta forma:
-{"acuerdos": ["..."], "desacuerdos": ["..."], "cuestion_abierta": "..."}
+{"acuerdos": ["..."], "desacuerdos": ["..."], "cuestion_abierta": "...", "expresion": "..."}
 - acuerdos: de 1 a 3 puntos en los que ambos participantes coinciden, aunque sea parcialmente.
 - desacuerdos: de 1 a 3 puntos en los que discrepan, indicando la postura de cada uno.
 - cuestion_abierta: UNA pregunta concreta que el debate deja sin resolver.
+- expresion: la expresión de tu avatar al presentar la conclusión, según cómo ha ido el debate (por ejemplo success si hubo bastante acuerdo, ponder si queda mucho abierto, dizzy si fue confuso o bow para cerrar con cortesía). Usa exactamente uno de estos valores:
+${CATALOGO_PROMPT}
 Básate solo en lo que se ha dicho, no inventes argumentos. Escribe en español.`
 
 export function promptModeracion(pregunta: string, turnos: TurnoBase[]) {
@@ -316,7 +532,7 @@ export function promptModeracion(pregunta: string, turnos: TurnoBase[]) {
         `[${i + 1}] ${NOMBRE[t.participante]} (${PERFILES[t.perfil].nombre}):\n${t.texto}`
     )
     .join("\n\n")
-  return `Pregunta del debate: «${pregunta}»\n\nTranscripción:\n\n${transcripcion}\n\nDevuelve ahora el JSON con acuerdos, desacuerdos y cuestion_abierta.`
+  return `Pregunta del debate: «${pregunta}»\n\nTranscripción:\n\n${transcripcion}\n\nDevuelve ahora el JSON con acuerdos, desacuerdos, cuestion_abierta y expresion.`
 }
 
 /** Quita <think>…</think> (DeepSeek-R1) y bloques ``` alrededor. */
@@ -350,7 +566,15 @@ export function parseModeracion(texto: string): Moderacion | null {
     const cuestion = obj.cuestion_abierta ?? obj.cuestionAbierta
     if (!acuerdos || !desacuerdos || typeof cuestion !== "string") return null
     if (!cuestion.trim()) return null
-    return { acuerdos, desacuerdos, cuestion_abierta: cuestion.trim() }
+    const base = { acuerdos, desacuerdos, cuestion_abierta: cuestion.trim() }
+    return esExpresion(obj.expresion)
+      ? { ...base, expresion: obj.expresion }
+      : {
+          ...base,
+          expresion: "idle",
+          expresion_recibida:
+            obj.expresion === undefined ? "(sin campo)" : String(obj.expresion),
+        }
   } catch {
     return null
   }

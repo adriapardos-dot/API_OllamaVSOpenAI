@@ -13,24 +13,50 @@ export type QuienIA = "openai" | "mistral" | "moderadora"
 export type EstadoAvatar =
   "reposo" | "hablando" | "pensando" | "exito" | "error"
 
-/** Acabados metálicos mate en la gama salvia y pizarra (vista plana). */
-const ASPECTO: Record<
+/**
+ * Identidad de cada avatar. Estilo común (metal mate, vista plana, misma
+ * paleta) pero cada uno se distingue por acabado, forma de la cabeza, ojos y
+ * antena:
+ *  - OpenAI: salvia claro, cabeza muy redonda, ojos redondos, con antena.
+ *  - Mistral: teal, cabeza cuadrada, ojos de corte recto, sin antena.
+ *  - DeepSeek (moderadora): grafito, cabeza intermedia, ojos redondos, antena.
+ */
+export const ASPECTO: Record<
   QuienIA,
-  { skin: string; brillo: string; nombre: string }
+  {
+    skin: string
+    brillo: string
+    nombre: string
+    redondez: number
+    ojos?: "sharp"
+    antena: boolean
+  }
 > = {
-  // Metal · Sage: verde grisáceo claro, como el Ash Grey / Muted Teal.
-  openai: { skin: "920", brillo: "rgba(132,169,140,0.25)", nombre: "OpenAI" },
-  // Metal · Teal: verde azulado profundo, como el Deep Teal.
-  mistral: { skin: "915", brillo: "rgba(82,121,111,0.35)", nombre: "Mistral" },
-  // Metal · Graphite: gris pizarra sobrio para la moderadora.
+  openai: {
+    skin: "920", // Metal · Sage
+    brillo: "rgba(132,169,140,0.3)",
+    nombre: "OpenAI",
+    redondez: 95,
+    antena: true,
+  },
+  mistral: {
+    skin: "915", // Metal · Teal
+    brillo: "rgba(95,168,160,0.4)",
+    nombre: "Mistral",
+    redondez: 12,
+    ojos: "sharp",
+    antena: false,
+  },
   moderadora: {
-    skin: "930",
-    brillo: "rgba(53,79,82,0.4)",
+    skin: "930", // Metal · Graphite
+    brillo: "rgba(202,210,197,0.25)",
     nombre: "DeepSeek",
+    redondez: 55,
+    antena: true,
   },
 }
 
-/** Animación de BoopFace que representa cada personalidad. */
+/** Animación de BoopFace que representa cada personalidad (vista previa). */
 export const GESTO_PERFIL: Record<
   PerfilId,
   { accion: BoopFaceAction; texto: string }
@@ -66,9 +92,9 @@ export function AvatarIA({
   quien: QuienIA
   size?: number
   estado?: EstadoAvatar
-  /** Animación que hace en reposo (la de su personalidad). */
+  /** Expresión a reproducir con avatar.play() cuando está en reposo. */
   gesto?: BoopFaceAction
-  /** Cambiarla vuelve a reproducir el gesto (p. ej. al elegir otra vez). */
+  /** Cambiarla vuelve a reproducir el gesto (p. ej. al volver a un turno). */
   gestoClave?: string | number
   /** Volumen de la voz mientras habla: mueve los ojos con el audio real. */
   nivel?: NivelVoz
@@ -76,6 +102,21 @@ export function AvatarIA({
 }) {
   const ref = useRef<HTMLElement | null>(null)
   const a = ASPECTO[quien]
+
+  // Forma de la cabeza (identidad del avatar).
+  useEffect(() => {
+    let cancelado = false
+    cargarBoopFace()
+      .then(() => customElements.whenDefined("boop-face"))
+      .then(() => {
+        const el = ref.current as BoopFace | null
+        if (!cancelado && el) el.setHeadRoundness(a.redondez)
+      })
+      .catch(() => {})
+    return () => {
+      cancelado = true
+    }
+  }, [a.redondez, size])
 
   useEffect(() => {
     let cancelado = false
@@ -129,6 +170,8 @@ export function AvatarIA({
         ref={ref}
         size={String(size)}
         skin={a.skin}
+        eye-style={a.ojos}
+        antenna={a.antena ? undefined : "false"}
         auto-sleep="0"
         motion="auto"
       />

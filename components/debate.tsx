@@ -1,13 +1,27 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 
 import { readLines } from "@/lib/ai/stream"
 import {
+  MODERACION_DEMO,
+  PERFILES_DEMO,
+  PREGUNTA_DEMO,
+  TURNOS_DEMO,
+} from "@/lib/debate/demo"
+import {
   ESQUEMA_MODERACION,
+  type Expresion,
   mensajesParaTurno,
   type Moderacion,
   NOMBRE,
+  NOMBRE_EXPRESION,
   ordenTurnos,
   type Participante,
   parseModeracion,
@@ -19,20 +33,66 @@ import {
   type TurnoBase,
   validarConfig,
 } from "@/lib/debate/perfiles"
-import { ErrorStream, streamReply } from "@/lib/debate/stream-reply"
+import { ErrorStream, pedirTurno, streamReply } from "@/lib/debate/stream-reply"
 import { hablar, type NivelVoz } from "@/lib/debate/voz"
 
 import { AvatarIA, GESTO_PERFIL, type QuienIA } from "./avatar-ia"
 import { GlassCard } from "./ui/glasscn/glass-card"
 
 type Modo = "servidor" | "navegador"
-type Filtro = "todos" | Participante
+type Quien = Participante | "moderadora"
+type Filtro = "todos" | Quien
 
-interface TurnoUI extends TurnoBase {
+/** Turno tal como lo usa la interfaz (debate real o modo de prueba). */
+interface TurnoUI {
   orden: number
   ronda: number
-  modelo?: string
+  /** Quién habla: lo identifica el servidor (o el guion del modo de prueba). */
+  participante: Quien
+  /** Personalidad elegida (la moderadora no tiene). */
+  perfil?: PerfilId
+  texto: string
+  /** Expresión elegida por el modelo y validada; se reproduce con play(). */
+  expresion: Expresion
   enCurso?: boolean
+}
+
+interface Sesion {
+  pregunta: string
+  perfiles: Record<Participante, PerfilId>
+  rondas: number
+  demo: boolean
+}
+
+const NOMBRE_IA: Record<Quien, string> = {
+  openai: "OpenAI",
+  mistral: "Mistral",
+  moderadora: "DeepSeek",
+}
+
+/** Color de identidad de cada IA (texto, borde, anillo y punto). */
+const ACENTO: Record<
+  Quien,
+  { texto: string; borde: string; anillo: string; punto: string }
+> = {
+  openai: {
+    texto: "text-salvia",
+    borde: "border-l-salvia",
+    anillo: "ring-salvia",
+    punto: "bg-salvia",
+  },
+  mistral: {
+    texto: "text-marea",
+    borde: "border-l-marea",
+    anillo: "ring-marea",
+    punto: "bg-marea",
+  },
+  moderadora: {
+    texto: "text-ceniza",
+    borde: "border-l-ceniza",
+    anillo: "ring-ceniza",
+    punto: "bg-ceniza",
+  },
 }
 
 interface ErrorUI {
@@ -53,9 +113,23 @@ const SUGERENCIAS = [
 ]
 
 // Tinte del cristal de cada participante.
-const TINTE: Record<Participante, string> = {
+const TINTE: Record<Quien, string> = {
   openai: "dark:bg-abeto/25 dark:border-salvia/30",
   mistral: "dark:bg-pizarra/40 dark:border-white/15",
+  moderadora: "dark:bg-white/[0.07] dark:border-ceniza/30",
+}
+
+/** true en pantallas estrechas (para adaptar el tamaño de los avatares). */
+function useEstrecho() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia("(max-width: 640px)")
+      mq.addEventListener("change", cb)
+      return () => mq.removeEventListener("change", cb)
+    },
+    () => window.matchMedia("(max-width: 640px)").matches,
+    () => false
+  )
 }
 
 const etiqueta = "text-[0.65rem] tracking-[0.3em] text-salvia uppercase"
@@ -88,6 +162,7 @@ export function Debate({
   const [modo, setModo] = useState<Modo>(modoInicial)
 
   // --- Resultado ---
+  const [sesion, setSesion] = useState<Sesion | null>(null)
   const [turnos, setTurnos] = useState<TurnoUI[]>([])
   const [moderacion, setModeracion] = useState<Moderacion | null>(null)
   const [moderando, setModerando] = useState(false)
@@ -133,6 +208,16 @@ export function Debate({
           )
   const actual = pos >= 0 ? visibles[pos] : undefined
   const esUltimo = pos === visibles.length - 1
+  const estrecho = useEstrecho()
+
+  // Quién está generando ahora (para el avatar "escribiendo"/"pensando").
+  const escribiendo: Quien | null = !busy
+    ? null
+    : moderando
+      ? "moderadora"
+      : (ordenTurnos(sesion?.rondas ?? rondas, "openai")[turnos.length]
+          ?.participante ?? null)
+  const hayModeradora = turnos.some((t) => t.participante === "moderadora")
 
   function irA(i: number) {
     if (!visibles.length) return
@@ -284,6 +369,7 @@ export function Debate({
     setSeguir(true)
     setReproduciendo(false)
     detenerVoz()
+    setSesion({ pregunta: pregunta.trim(), perfiles, rondas, demo: false })
     setBusy(true)
     const ac = new AbortController()
     abortRef.current = ac
@@ -357,32 +443,21 @@ export function Debate({
       return
     }
     const cfg = v.config
-    const hechos: TurnoUI[] = []
+    const hechos: (TurnoUI & TurnoBase)[] = []
     for (const { ronda, participante } of ordenTurnos(cfg.rondas, cfg.inicia)) {
-      const turno: TurnoUI = {
+      const perfil = cfg.perfiles[participante]
+      const msgs = mensajesParaTurno(cfg.pregunta, hechos, participante)
+      // El modelo devuelve texto + expresión; el servidor la valida.
+      const r = await pedirTurno(participante, msgs, perfil, signal)
+      hechos.push({
         orden: hechos.length + 1,
         ronda,
         participante,
-        perfil: cfg.perfiles[participante],
-        texto: "",
-        modelo: modelos[participante],
-        enCurso: true,
-      }
-      hechos.push(turno)
-      const msgs = mensajesParaTurno(
-        cfg.pregunta,
-        hechos.slice(0, -1),
-        participante
-      )
-      for await (const trozo of streamReply(participante, msgs, signal, {
-        perfil: turno.perfil,
-      })) {
-        turno.texto += trozo
-        setTurnos(hechos.map((t) => ({ ...t })))
-      }
-      turno.texto = turno.texto.trim()
-      turno.enCurso = false
-      setTurnos(hechos.map((t) => ({ ...t })))
+        perfil,
+        texto: r.texto,
+        expresion: r.expresion,
+      })
+      setTurnos([...hechos])
     }
 
     setModerando(true)
@@ -403,6 +478,44 @@ export function Debate({
       )
     }
     setModeracion(m)
+  }
+
+  /**
+   * MODO DE PRUEBA: carga un debate de ejemplo con un turno por cada una de
+   * las 28 expresiones. Usa el mismo estado y la misma reproducción que un
+   * debate real (no llama a ninguna API).
+   */
+  function cargarDemo() {
+    if (busy) return
+    detenerVoz()
+    setError(null)
+    setModerando(false)
+    setFiltro("todos")
+    setReproduciendo(false)
+    setTurnos(TURNOS_DEMO.map((t) => ({ ...t })))
+    setModeracion(MODERACION_DEMO)
+    setJson(
+      JSON.stringify(
+        { turnos: TURNOS_DEMO, moderacion: MODERACION_DEMO },
+        null,
+        2
+      )
+    )
+    setSeleccionado(TURNOS_DEMO[0].orden)
+    setSeguir(false)
+    setSesion({
+      pregunta: PREGUNTA_DEMO,
+      perfiles: PERFILES_DEMO,
+      rondas: 3,
+      demo: true,
+    })
+    setTimeout(() => {
+      resultadoRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      })
+      resultadoRef.current?.focus({ preventScroll: true })
+    }, 60)
   }
 
   const hayResultado =
@@ -577,7 +690,7 @@ export function Debate({
             />
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {busy && (
               <button
                 type="button"
@@ -587,6 +700,15 @@ export function Debate({
                 Cancelar
               </button>
             )}
+            <button
+              type="button"
+              onClick={cargarDemo}
+              disabled={busy}
+              title="Debate de ejemplo con un turno por cada expresión, sin llamar a las APIs"
+              className="neu-elevado neu-boton rounded-full px-5 py-2.5 text-sm text-ceniza/85"
+            >
+              Modo de prueba · 28 expresiones
+            </button>
             <button
               type="button"
               onClick={debatir}
@@ -614,13 +736,14 @@ export function Debate({
               tabIndex={-1}
               className="mx-auto mt-2 max-w-2xl scroll-mt-8 font-serif text-2xl leading-tight text-balance focus:outline-none sm:text-3xl"
             >
-              «{pregunta.trim()}»
+              «{sesion?.pregunta ?? pregunta.trim()}»
             </h2>
-            <p className="mt-2 text-xs text-ceniza/55">
-              {NOMBRE.openai} · {PERFILES[perfiles.openai].nombre}
-              {"  —  "}
-              {NOMBRE.mistral} · {PERFILES[perfiles.mistral].nombre}
-            </p>
+            {sesion?.demo && (
+              <p className="neu-hundido mx-auto mt-3 w-fit rounded-full px-3 py-1 text-xs text-salvia">
+                Modo de prueba: 28 turnos, uno por expresión · sin llamadas a
+                las APIs
+              </p>
+            )}
           </div>
 
           {busy && turnos.length === 0 && !error && (
@@ -643,6 +766,16 @@ export function Debate({
                 if (e.key === "ArrowRight") irA(pos + 1)
               }}
             >
+              {/* Escenario: los tres avatares; el del turno visible habla */}
+              <Escenario
+                turno={actual}
+                escribiendo={escribiendo}
+                hablando={hablando !== null && hablando === actual?.orden}
+                nivel={nivelVoz}
+                perfiles={sesion?.perfiles ?? perfiles}
+                estrecho={estrecho}
+              />
+
               {/* Barra: filtro y contador */}
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <Segmentado
@@ -652,6 +785,9 @@ export function Debate({
                     { valor: "todos", texto: "Todos" },
                     { valor: "openai", texto: NOMBRE.openai },
                     { valor: "mistral", texto: NOMBRE.mistral },
+                    ...(hayModeradora
+                      ? [{ valor: "moderadora", texto: "DeepSeek" }]
+                      : []),
                   ]}
                   onChange={(v) => cambiarFiltro(v as Filtro)}
                 />
@@ -665,6 +801,12 @@ export function Debate({
                       Turno <strong>{pos + 1}</strong> de{" "}
                       <strong>{visibles.length}</strong>
                       {busy && !moderando && filtro === "todos" ? "…" : ""}
+                      {actual && (
+                        <span className="sr-only">
+                          . Habla {NOMBRE_IA[actual.participante]}, expresión{" "}
+                          {NOMBRE_EXPRESION[actual.expresion]}
+                        </span>
+                      )}
                     </>
                   ) : (
                     "Sin intervenciones de este participante todavía"
@@ -672,14 +814,7 @@ export function Debate({
                 </p>
               </div>
 
-              {actual && (
-                <Intervencion
-                  key={actual.orden}
-                  turno={actual}
-                  hablando={hablando === actual.orden}
-                  nivel={nivelVoz}
-                />
-              )}
+              {actual && <Intervencion key={actual.orden} turno={actual} />}
 
               {/* Línea de tiempo */}
               {visibles.length > 1 && (
@@ -689,14 +824,12 @@ export function Debate({
                       <button
                         type="button"
                         onClick={() => irA(i)}
-                        aria-label={`Ir al turno ${i + 1}: ${NOMBRE[t.participante]}`}
+                        aria-label={`Ir al turno ${i + 1}: ${NOMBRE_IA[t.participante]}`}
                         aria-current={i === pos ? "step" : undefined}
-                        className={`block h-2.5 rounded-full transition-all ${
+                        className={`block h-2.5 rounded-full transition-all ${ACENTO[t.participante].punto} ${
                           i === pos
-                            ? "w-8 bg-salvia"
-                            : t.participante === "openai"
-                              ? "w-2.5 bg-ceniza/40 hover:bg-ceniza/70"
-                              : "w-2.5 bg-abeto hover:bg-salvia/70"
+                            ? "w-8 opacity-100"
+                            : "w-2.5 opacity-45 hover:opacity-80"
                         }`}
                       />
                     </li>
@@ -834,7 +967,9 @@ export function Debate({
             >
               <details>
                 <summary className="cursor-pointer text-xs tracking-[0.25em] uppercase marker:text-salvia">
-                  Respuesta JSON de /api/debate
+                  {sesion?.demo
+                    ? "Datos del debate de ejemplo"
+                    : "Respuesta JSON de /api/debate"}
                 </summary>
                 <pre className="mt-3 max-h-96 overflow-auto font-mono text-[0.7rem] leading-relaxed whitespace-pre-wrap text-ceniza/75">
                   {json}
@@ -848,44 +983,129 @@ export function Debate({
   )
 }
 
-function Intervencion({
-  turno: t,
-  hablando,
-  nivel,
-}: {
-  turno: TurnoUI
-  hablando: boolean
-  nivel: NivelVoz
-}) {
+function Intervencion({ turno: t }: { turno: TurnoUI }) {
+  const ac = ACENTO[t.participante]
   return (
     <GlassCard
       glassVariant="liquid"
-      className={`aparecer brillo-cristal relative gap-4 rounded-2xl p-5 text-base sm:p-6 ${TINTE[t.participante]}`}
+      className={`aparecer brillo-cristal relative gap-4 rounded-2xl border-l-4 p-5 text-base sm:p-6 ${ac.borde} ${TINTE[t.participante]}`}
     >
-      <header className="flex flex-wrap items-center gap-3">
-        <AvatarIA
-          quien={t.participante}
-          size={52}
-          estado={t.enCurso || hablando ? "hablando" : "reposo"}
-          gesto={GESTO_PERFIL[t.perfil].accion}
-          gestoClave={t.orden}
-          nivel={hablando ? nivel : undefined}
-        />
-        <div className="flex flex-col">
-          <h3 className="font-serif text-xl">{NOMBRE[t.participante]}</h3>
-          <p className="text-xs text-ceniza/55">Ronda {ROMANO[t.ronda]}</p>
-        </div>
-        <span className="neu-hundido ml-auto rounded-full px-3 py-1 text-xs text-salvia">
-          Personalidad: {PERFILES[t.perfil].nombre}
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className={`size-2.5 rounded-full ${ac.punto}`} aria-hidden />
+        <h3 className={`font-serif text-2xl ${ac.texto}`}>
+          {NOMBRE_IA[t.participante]}
+        </h3>
+        {t.participante === "moderadora" ? (
+          <span className="neu-hundido rounded-full px-3 py-1 text-xs text-ceniza">
+            Moderadora
+          </span>
+        ) : (
+          t.perfil && (
+            <span className="neu-hundido rounded-full px-3 py-1 text-xs text-salvia">
+              Personalidad: {PERFILES[t.perfil].nombre}
+            </span>
+          )
+        )}
+        <span className="text-xs text-ceniza/55">Ronda {ROMANO[t.ronda]}</span>
+        <span
+          className="neu-hundido ml-auto rounded-full px-3 py-1 font-mono text-[0.7rem] text-ceniza/80"
+          title="Expresión elegida por el modelo para su avatar"
+        >
+          {NOMBRE_EXPRESION[t.expresion]} · {t.expresion}
         </span>
       </header>
       <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap text-ceniza/95">
         {t.texto}
-        {t.enCurso && (
-          <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-salvia align-middle" />
-        )}
       </p>
     </GlassCard>
+  )
+}
+
+/**
+ * Escenario con los tres avatares. El del turno visible se resalta, lleva la
+ * etiqueta «Habla» (también con movimiento reducido) y reproduce
+ * avatar.play(turno.expresion). Al avanzar o retroceder cambia de avatar y
+ * vuelve a reproducir la expresión del turno mostrado.
+ */
+function Escenario({
+  turno,
+  escribiendo,
+  hablando,
+  nivel,
+  perfiles,
+  estrecho,
+}: {
+  turno?: TurnoUI
+  escribiendo: Quien | null
+  hablando: boolean
+  nivel: NivelVoz
+  perfiles: Record<Participante, PerfilId>
+  estrecho: boolean
+}) {
+  const orden: Quien[] = ["openai", "moderadora", "mistral"]
+  return (
+    <ol
+      className="grid grid-cols-3 items-end gap-2 sm:gap-4"
+      aria-label="Participantes"
+    >
+      {orden.map((q) => {
+        const activo = turno?.participante === q
+        const generando = escribiendo === q && !activo
+        const tam =
+          q === "moderadora" ? (estrecho ? 56 : 84) : estrecho ? 48 : 68
+        return (
+          <li
+            key={q}
+            aria-current={activo ? "true" : undefined}
+            className={`flex min-w-0 flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center transition-all duration-300 motion-reduce:transition-none ${
+              activo
+                ? `neu-hundido ring-2 ${ACENTO[q].anillo}`
+                : "opacity-60 saturate-[0.7]"
+            }`}
+          >
+            <AvatarIA
+              quien={q}
+              size={tam}
+              estado={
+                activo && hablando
+                  ? "hablando"
+                  : generando
+                    ? "pensando"
+                    : "reposo"
+              }
+              gesto={activo ? turno?.expresion : undefined}
+              gestoClave={activo ? `t${turno?.orden}` : "inactivo"}
+              nivel={activo && hablando ? nivel : undefined}
+            />
+            <span
+              className={`font-serif text-base leading-tight sm:text-lg ${ACENTO[q].texto}`}
+            >
+              {NOMBRE_IA[q]}
+            </span>
+            <span className="max-w-full truncate text-[0.65rem] text-ceniza/65 sm:text-xs">
+              {q === "moderadora" ? (
+                <span className="rounded-full bg-ceniza/15 px-2 py-0.5 font-medium tracking-wide text-ceniza uppercase">
+                  Moderadora
+                </span>
+              ) : (
+                PERFILES[perfiles[q]].nombre
+              )}
+            </span>
+            <span
+              className={`min-h-5 text-[0.7rem] font-semibold ${activo ? ACENTO[q].texto : "text-ceniza/55"}`}
+            >
+              {activo
+                ? "● Habla"
+                : generando
+                  ? q === "moderadora"
+                    ? "preparando conclusión…"
+                    : "escribiendo…"
+                  : ""}
+            </span>
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 
@@ -917,17 +1137,21 @@ function Conclusion({
         <AvatarIA
           quien="moderadora"
           size={84}
-          estado={hablando ? "hablando" : "exito"}
+          estado={hablando ? "hablando" : "reposo"}
+          gesto={m.expresion}
+          gestoClave="conclusion"
           nivel={hablando ? nivel : undefined}
         />
+        <p className="font-serif text-xl text-ceniza">DeepSeek</p>
         <p className="neu-hundido rounded-full px-3 py-1 text-[0.65rem] tracking-[0.3em] text-salvia uppercase">
-          Moderadora · DeepSeek
+          Moderadora
         </p>
         <h3 id="titulo-conclusion" className="font-serif text-4xl">
           Conclusión
         </h3>
         <p className="font-mono text-[0.65rem] text-ceniza/50">
-          {modelo} · Ollama
+          {modelo} · Ollama · expresión {NOMBRE_EXPRESION[m.expresion]} (
+          {m.expresion})
         </p>
         {voz && (
           <button

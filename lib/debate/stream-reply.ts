@@ -11,7 +11,12 @@
 
 import { readLines } from "@/lib/ai/stream"
 
-import type { ChatMsg, PerfilId } from "./perfiles"
+import {
+  type ChatMsg,
+  esExpresion,
+  type Expresion,
+  type PerfilId,
+} from "./perfiles"
 
 export const OLLAMA_URL = (
   process.env.NEXT_PUBLIC_OLLAMA_URL || "http://localhost:11434"
@@ -113,22 +118,35 @@ async function* streamOllama(
   }
 }
 
-async function* streamServidor(
+/** Turno de OpenAI o Mistral tal como lo devuelve /api/openai o /api/mistral. */
+export interface TurnoRemoto {
+  modelo: "openai" | "mistral"
+  personalidad: PerfilId
+  texto: string
+  expresion: Expresion
+  modelo_api: string
+}
+
+/**
+ * Pide UNA intervención a /api/openai o /api/mistral. El modelo genera el texto
+ * y la expresión; el servidor valida la expresión y añade modelo y personalidad.
+ */
+export async function pedirTurno(
   provider: "openai" | "mistral",
   messages: ChatMsg[],
-  signal: AbortSignal | undefined,
-  { perfil }: OpcionesStream
-): AsyncGenerator<string> {
+  perfil: PerfilId,
+  signal?: AbortSignal
+): Promise<TurnoRemoto> {
   const res = await fetch(`/api/${provider}`, {
     method: "POST",
     signal,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ perfil, messages }),
   })
-  if (!res.ok || !res.body) {
-    const data = (await res.json().catch(() => ({}))) as {
-      error?: { mensaje?: string; detalles?: string[] }
-    }
+  const data = (await res.json().catch(() => ({}))) as Partial<TurnoRemoto> & {
+    error?: { mensaje?: string; detalles?: string[] }
+  }
+  if (!res.ok || typeof data.texto !== "string") {
     throw new ErrorStream(
       provider,
       [
@@ -137,20 +155,20 @@ async function* streamServidor(
       ].join(" ")
     )
   }
-  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      if (value) yield value
-    }
-  } catch (e) {
-    if ((e as Error).name === "AbortError") throw e
-    throw new ErrorStream(
-      provider,
-      `Se cortó la respuesta de ${provider} (error o tiempo de espera agotado en el servidor).`
-    )
-  } finally {
-    reader.releaseLock()
+  // Doble red de seguridad: si llegara algo fuera del catálogo, idle.
+  return {
+    ...(data as TurnoRemoto),
+    expresion: esExpresion(data.expresion) ? data.expresion : "idle",
   }
+}
+
+/** Compatibilidad con streamReply(): devuelve el texto del turno de una vez. */
+async function* streamServidor(
+  provider: "openai" | "mistral",
+  messages: ChatMsg[],
+  signal: AbortSignal | undefined,
+  { perfil }: OpcionesStream
+): AsyncGenerator<string> {
+  const t = await pedirTurno(provider, messages, perfil ?? "analitica", signal)
+  yield t.texto
 }

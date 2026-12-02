@@ -236,6 +236,75 @@ Diferencia concreta (turno 1 de OpenAI en `salida-debate.json` y `salida-perfil-
 - **Comprobado**: debate completo usando solo el teclado (Tab, flechas, Enter, Ctrl+Enter) y vista a
   390 px de ancho sin desbordamiento horizontal.
 
+## Avatares y expresiones (BoopFace)
+
+### Identidad de los avatares
+
+Los tres comparten estilo (BoopFace en vista plana, acabado metálico mate, misma paleta) y se
+distinguen por acabado, forma y color de identidad ([components/avatar-ia.tsx](components/avatar-ia.tsx), `ASPECTO`):
+
+| Avatar   | Papel          | Acabado                  | Forma                                            | Color de identidad |
+| -------- | -------------- | ------------------------ | ------------------------------------------------ | ------------------ |
+| OpenAI   | Participante   | Metal · Sage (`920`)     | Cabeza muy redonda, ojos redondos, con antena    | salvia `#84A98C`   |
+| Mistral  | Participante   | Metal · Teal (`915`)     | Cabeza cuadrada, ojos de corte recto, sin antena | teal `#6FB8AD`     |
+| DeepSeek | **Moderadora** | Metal · Graphite (`930`) | Cabeza intermedia, ojos redondos, con antena     | ceniza `#CAD2C5`   |
+
+El nombre aparece siempre junto al avatar y DeepSeek lleva la etiqueta **Moderadora**. En el visor del
+debate hay un **escenario** con los tres: el del turno visible se resalta (anillo de su color) y
+muestra **«● Habla»** en texto, de modo que con movimiento reducido sigue quedando claro quién habla.
+La tarjeta de cada turno lleva además el nombre, la personalidad y la expresión.
+
+### La expresión la decide el modelo
+
+- La **personalidad** la elige el usuario antes del debate (cómo argumenta).
+- La **expresión** la elige el modelo en cada intervención, según lo que dice.
+
+Los prompts de las personalidades y de la moderadora incluyen el catálogo de 28 expresiones con su
+uso y piden un JSON. Cada personalidad sugiere las que mejor le encajan (p. ej. la escéptica: `wary`
+al dudar, `affirm` ante una evidencia convincente). OpenAI y Mistral se llaman con
+`response_format: { type: "json_object" }` y DeepSeek con `format` (JSON Schema con `enum`).
+
+```jsonc
+// Lo que devuelve el modelo
+{ "texto": "La propuesta es interesante, pero ¿qué evidencias tenemos…?", "expresion": "wary" }
+
+// Lo que recibe la interfaz (el servidor añade modelo y personalidad)
+{ "modelo": "mistral", "personalidad": "esceptica", "texto": "…", "expresion": "wary" }
+```
+
+**Validación en el servidor** (`parseIntervencion` / `parseModeracion` en
+[lib/debate/perfiles.ts](lib/debate/perfiles.ts)): si `expresion` falta o no está en el catálogo, se
+conserva el texto y se usa `idle`; el registro lo indica
+(`expresion=idle (recibida "bailar" no válida → idle)`). El servidor identifica qué modelo generó
+cada turno (`modelo`) y la conclusión trae también `expresion`.
+
+**Reproducción en el cliente**: al mostrar un turno, el avatar de su modelo en el escenario ejecuta
+`avatar.play(turno.expresion)`. Funciona igual si los turnos llegan uno a uno (streaming) o todos de
+golpe, y al avanzar o retroceder se reproduce la expresión del turno mostrado. La conclusión
+reproduce la expresión elegida por DeepSeek.
+
+### Los 28 estados y el modo de prueba
+
+`idle`, `bored`, `waiting-spin`, `waiting-wrap`, `waiting-wave`, `input`, `affirm`, `success`,
+`failure`, `wary`, `inspect`, `observe`, `think`, `ponder`, `bow`, `angry`, `refuse`, `shake`,
+`surprise`, `love`, `wink`, `smug`, `bounce`, `smug-bounce`, `dizzy`, `random`, `sleep`, `wake`
+(`EXPRESIONES` en [lib/debate/perfiles.ts](lib/debate/perfiles.ts)).
+
+El botón **«Modo de prueba · 28 expresiones»** carga un debate de ejemplo
+([lib/debate/demo.ts](lib/debate/demo.ts)) con un turno por expresión, repartidos entre OpenAI (10),
+Mistral (11) y DeepSeek (7). No llama a ninguna API y usa el mismo estado, la misma navegación
+(Anterior/Siguiente, filtro, Reproducir) y la misma reproducción que un debate real. Comprobado con un
+script que intercepta `play()`: los 28 turnos reproducen su expresión en el avatar correcto, también
+al retroceder.
+
+### Fondo y jerarquía
+
+Fondo tipo «vídeo en bucle»: manchas de la paleta muy desenfocadas que se desplazan despacio, una
+retícula discreta y una viñeta que oscurece los bordes para llevar la mirada al centro. Con
+`prefers-reduced-motion` el fondo queda quieto. La cabecera es compacta para que la tarjeta (pregunta,
+diálogo y conclusión destacada) sea lo principal. Revisado a 1280 px y a 390 px sin desbordamiento;
+los avatares del escenario se reducen en pantallas estrechas.
+
 ## Despliegue en Vercel: por qué falla Ollama y cómo se resuelve
 
 ### 1. Por qué falla

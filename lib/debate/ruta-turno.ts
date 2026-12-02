@@ -1,13 +1,21 @@
 import "server-only"
 
-import { type ChatMsg, esPerfil, type Participante } from "./perfiles"
-import { FalloIntegracion, log, streamTurno } from "./servidor"
+import {
+  type ChatMsg,
+  esPerfil,
+  type Participante,
+  type PerfilId,
+} from "./perfiles"
+import { FalloIntegracion, generarTurno, log } from "./servidor"
 
 const MAX_MENSAJES = 20
 const MAX_CARACTERES = 8000
 
 /**
- * POST /api/openai y /api/mistral — genera UNA intervención en streaming.
+ * POST /api/openai y /api/mistral — genera UNA intervención y la devuelve en JSON:
+ *   { "modelo": "mistral", "personalidad": "esceptica", "texto": "…", "expresion": "wary" }
+ * "texto" y "expresion" los genera el modelo; "modelo" y "personalidad" los
+ * añade el servidor. Si la expresión no es del catálogo se usa "idle".
  * Body: { "perfil": "analitica", "messages": [{ "role": "user", "content": "…" }] }
  *
  * La usa el modo "navegador" (Vercel): el navegador orquesta el debate, pero
@@ -49,20 +57,20 @@ export async function manejarTurno(parte: Participante, req: Request) {
     return error400(errores)
   }
 
-  const perfil = body.perfil as Parameters<typeof streamTurno>[2]
-  log(id, `→ ${parte} turno en streaming (perfil ${perfil})`)
+  const perfil = body.perfil as PerfilId
+  log(id, `→ ${parte} turno (perfil ${perfil})`)
   try {
-    const stream = await streamTurno(
-      parte,
-      msgs as ChatMsg[],
-      perfil,
-      req.signal
+    const r = await generarTurno(parte, msgs as ChatMsg[], perfil, req.signal)
+    log(
+      id,
+      `← ${parte} OK, expresion=${r.expresion}${r.expresion_recibida ? ` (recibida "${r.expresion_recibida}" no válida → idle)` : ""}`
     )
-    return new Response(stream, {
-      headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-store",
-      },
+    return Response.json({
+      modelo: parte,
+      personalidad: perfil,
+      texto: r.texto,
+      expresion: r.expresion,
+      modelo_api: r.modelo,
     })
   } catch (e) {
     const f =

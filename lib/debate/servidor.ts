@@ -4,17 +4,17 @@ import "server-only"
 // servidor ("server-only" hace fallar el build si un componente cliente lo
 // importa): aquí se leen OPENAI_API_KEY y MISTRAL_API_KEY del entorno.
 
-import { readLines } from "@/lib/ai/stream"
-
 import {
   ESQUEMA_MODERACION,
   type ChatMsg,
   type ConfigDebate,
+  type Expresion,
   limpiarRazonamiento,
   mensajesParaTurno,
   type Moderacion,
   NOMBRE,
   ordenTurnos,
+  parseIntervencion,
   parseModeracion,
   type Participante,
   PERFILES,
@@ -222,14 +222,13 @@ export const clavesConfiguradas = () => ({
   mistral: !!PROVEEDORES.mistral.clave(),
 })
 
-const MAX_TOKENS_TURNO = 400
+const MAX_TOKENS_TURNO = 500
 
 /** Hace la petición /chat/completions y devuelve la Response si es 2xx. */
 async function peticionChat(
   parte: Participante,
   mensajes: ChatMsg[],
   perfil: PerfilId,
-  stream: boolean,
   signal: AbortSignal
 ) {
   const prov = PROVEEDORES[parte]
@@ -252,7 +251,8 @@ async function peticionChat(
     },
     body: JSON.stringify({
       model: modelo,
-      stream,
+      // El modelo devuelve {"texto", "expresion"}: se pide salida JSON.
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: systemParticipante(parte, perfil) },
         ...mensajes,
@@ -290,69 +290,25 @@ export async function generarTurno(
   const timeout = timeoutProveedor()
   const { t, signal } = senal(timeout, externa)
   try {
-    const { res, modelo } = await peticionChat(
-      parte,
-      mensajes,
-      perfil,
-      false,
-      signal
-    )
+    const { res, modelo } = await peticionChat(parte, mensajes, perfil, signal)
     const data = (await res.json()) as {
       choices?: { message?: { content?: unknown } }[]
     }
-    const texto = textoDe(data.choices?.[0]?.message?.content).trim()
-    if (!texto) {
+    const contenido = textoDe(data.choices?.[0]?.message?.content).trim()
+    // Valida "expresion" contra el catálogo: si falta o es desconocida → idle,
+    // pero el texto se conserva.
+    const r = parseIntervencion(contenido)
+    if (!r.texto) {
       throw new FalloIntegracion(
         parte,
         "respuesta_vacia",
         `${NOMBRE[parte]} devolvió una respuesta sin texto.`
       )
     }
-    return { texto, modelo }
+    return { ...r, modelo }
   } catch (e) {
     throw clasificar(parte, e, t, timeout, externa)
   }
-}
-
-/**
- * Una intervención en streaming (texto plano). La usa el modo "navegador":
- * el cliente llama a /api/openai o /api/mistral y la clave sigue en el servidor.
- */
-export async function streamTurno(
-  parte: Participante,
-  mensajes: ChatMsg[],
-  perfil: PerfilId,
-  externa?: AbortSignal
-): Promise<ReadableStream<Uint8Array>> {
-  const timeout = timeoutProveedor()
-  const { t, signal } = senal(timeout, externa)
-  let res: Response
-  try {
-    res = (await peticionChat(parte, mensajes, perfil, true, signal)).res
-  } catch (e) {
-    throw clasificar(parte, e, t, timeout, externa)
-  }
-  const body = res.body!
-  const enc = new TextEncoder()
-  return new ReadableStream<Uint8Array>({
-    async start(controller) {
-      try {
-        for await (const linea of readLines(body)) {
-          if (!linea.startsWith("data:")) continue
-          const data = linea.slice(5).trim()
-          if (data === "[DONE]") break
-          const chunk = JSON.parse(data) as {
-            choices?: { delta?: { content?: unknown } }[]
-          }
-          const delta = textoDe(chunk.choices?.[0]?.delta?.content)
-          if (delta) controller.enqueue(enc.encode(delta))
-        }
-        controller.close()
-      } catch (e) {
-        controller.error(clasificar(parte, e, t, timeout, externa))
-      }
-    },
-  })
 }
 
 // --- DeepSeek en local mediante Ollama ---------------------------------------
@@ -466,8 +422,14 @@ export async function moderar(
 export interface Turno extends TurnoBase {
   orden: number
   ronda: number
+  /** Qué modelo ha generado el turno (lo añade el servidor, no el modelo). */
+  modelo: Participante
+  /** Personalidad elegida en la configuración (la añade el servidor). */
+  personalidad: PerfilId
+  /** Expresión que eligió el modelo, ya validada contra el catálogo. */
+  expresion: Expresion
   proveedor: string
-  modelo: string
+  modelo_api: string
   perfil_nombre: string
   duracion_ms: number
 }
@@ -522,17 +484,20 @@ export async function ejecutarDebate(
       const dur = Date.now() - t0
       log(
         id,
-        `← ${participante.padEnd(8)} OK ${dur} ms, ${r.texto.length} caracteres`
+        `← ${participante.padEnd(8)} OK ${dur} ms, ${r.texto.length} caracteres, expresion=${r.expresion}${r.expresion_recibida ? ` (recibida "${r.expresion_recibida}" no válida → idle)` : ""}`
       )
       const turno: Turno = {
         orden: turnos.length + 1,
         ronda,
-        participante,
-        proveedor: NOMBRE[participante],
-        modelo: r.modelo,
-        perfil,
-        perfil_nombre: PERFILES[perfil].nombre,
+        modelo: participante,
+        personalidad: perfil,
         texto: r.texto,
+        expresion: r.expresion,
+        participante,
+        perfil,
+        proveedor: NOMBRE[participante],
+        modelo_api: r.modelo,
+        perfil_nombre: PERFILES[perfil].nombre,
         duracion_ms: dur,
       }
       turnos.push(turno)
@@ -551,7 +516,7 @@ export async function ejecutarDebate(
     const dur = Date.now() - t0
     log(
       id,
-      `← ollama   OK ${dur} ms, ${m.acuerdos.length} acuerdos, ${m.desacuerdos.length} desacuerdos`
+      `← ollama   OK ${dur} ms, ${m.acuerdos.length} acuerdos, ${m.desacuerdos.length} desacuerdos, expresion=${m.expresion}${m.expresion_recibida ? ` (recibida "${m.expresion_recibida}" no válida → idle)` : ""}`
     )
 
     return {
